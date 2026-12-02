@@ -9,7 +9,7 @@
 
   // Always run full motion experience regardless of OS Animation Effects setting
   // unless an explicit `body.reduced-motion` class is applied.
-  const prefersReducedMotion = document.body.classList.contains('reduced-motion');
+  let prefersReducedMotion = false;
   const isFinePointer = () =>
     window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -28,17 +28,15 @@
         // Ignore storage restrictions in embedded previews
       }
     },
-    remove(key) {
-      try {
-        window.sessionStorage.removeItem(key);
-      } catch (_err) {
-        // Ignore storage restrictions in embedded previews
-      }
-    },
   };
 
+  // Run immediately before body paints to avoid preloader flash on revisit
+  if (safeStorage.get('bee_intro_seen')) {
+    document.documentElement.classList.add('bee-intro-skip');
+  }
+
   /* ------------------------------------------------------------------------
-     1. Preloader (Home page first session visit, 0.8s)
+     1. Minimalist Home Preloader (0.8s loading bar + smooth fade-out)
      ------------------------------------------------------------------------ */
   function initPreloader() {
     const preloader = document.querySelector('.site-preloader');
@@ -55,7 +53,13 @@
       });
     };
 
-    if (!preloader || !isHome || prefersReducedMotion) {
+    if (
+      !preloader ||
+      !isHome ||
+      prefersReducedMotion ||
+      document.documentElement.classList.contains('bee-intro-skip')
+    ) {
+      document.documentElement.classList.add('bee-intro-skip');
       if (prefersReducedMotion) {
         revealHeroNow();
       } else {
@@ -64,22 +68,15 @@
       return;
     }
 
-    const alreadySeen = safeStorage.get('bee_intro_seen');
-    if (alreadySeen) {
-      revealHeroAnimated();
-      return;
-    }
-
-    preloader.classList.add('is-active');
     safeStorage.set('bee_intro_seen', '1');
 
     window.setTimeout(() => {
-      preloader.classList.remove('is-active');
       preloader.classList.add('is-leaving');
       revealHeroAnimated();
       window.setTimeout(() => {
+        document.documentElement.classList.add('bee-intro-skip');
         preloader.classList.remove('is-leaving');
-      }, 650);
+      }, 420);
     }, 800);
   }
 
@@ -727,6 +724,9 @@
      Initialize All Motion Modules
      ------------------------------------------------------------------------ */
   const initAllMotion = () => {
+    prefersReducedMotion = Boolean(
+      document.body && document.body.classList.contains('reduced-motion')
+    );
     const modules = [
       initPreloader,
       initScrollProgress,

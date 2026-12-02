@@ -18,7 +18,11 @@
   will-change: transform;
 }
 
-/* 2. Minimalist Home Preloader (0.8s, first session visit only) */
+/* 2. Minimalist Home Preloader (0.8s loading, visible immediately from frame 0, fade-out) */
+html.bee-intro-skip .site-preloader {
+  display: none;
+}
+
 .site-preloader {
   position: fixed;
   inset: 0;
@@ -30,26 +34,17 @@
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate3d(0, 0, 0);
-  transition:
-    transform 0.65s var(--ease-split),
-    opacity 0.45s var(--ease-editorial),
-    visibility 0.65s;
-}
-
-.site-preloader.is-active {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease;
 }
 
 .site-preloader.is-leaving {
-  opacity: 1;
-  visibility: visible;
-  transform: translate3d(0, -100%, 0);
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -88,9 +83,6 @@
   background-color: var(--color-brand-yellow);
   transform-origin: left center;
   transform: scaleX(0);
-}
-
-.site-preloader.is-active .preloader-bar-fill {
   animation: preloaderFill 0.72s var(--ease-editorial) forwards;
 }
 
