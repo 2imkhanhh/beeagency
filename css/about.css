@@ -1,0 +1,211 @@
+/* ==========================================================================
+   BEE AGENCY — ABOUT PAGE STYLES (about.html)
+   ========================================================================== */
+
+.about-story-media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  background-color: var(--color-surface-tint);
+}
+
+.about-story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Values Grid (01, 02, 03) */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.value-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.25rem;
+  transition:
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.value-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-brand-yellow);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.value-title {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.value-desc {
+  color: var(--color-text-secondary);
+  margin-bottom: 0;
+}
+
+@media (hover: hover) {
+  .value-card:hover {
+    border-color: var(--color-ink);
+    transform: translateY(-4px);
+  }
+}
+
+/* Leadership Team Grid */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.team-photo-wrap {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background-color: var(--color-surface-tint);
+  margin-bottom: 1.15rem;
+}
+
+.team-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.team-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.team-role {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.team-bio {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0;
+}
+
+/* Client Partner Marquee & Logo Wall */
+.partner-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.1rem 2.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.partner-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+}
+
+.partner-logo-cell {
+  padding: clamp(1.75rem, 3vw, 2.75rem) 1.5rem;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+  background-color: var(--color-surface);
+  transition: background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.partner-logo-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.partner-logo-sector {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+@media (hover: hover) {
+  .partner-logo-cell:hover {
+    background-color: var(--color-brand-yellow-soft);
+  }
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .about-story-media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .partner-logo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .about-story-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .partner-logo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+

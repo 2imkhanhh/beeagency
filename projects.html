@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects &amp; Case Studies - Bee Agency</title>
+  <meta name="description"
+    content="Khám phá các chiến dịch Branding, Performance Marketing, Social &amp; Content và Creative Production thực chiến bởi Bee Agency.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/projects.css">
+</head>
+
+<body class="page-projects">
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="editorial-container header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Bee Agency Home">
+        <span class="brand-logo-frame"><img src="assets/images/logo.jpg" alt="Bee Agency Logo"
+            class="brand-logo-img"></span>
+        <span class="brand-wordmark">Bee <span>Agency</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link-editorial">Home</a></li>
+          <li><a href="about.html" class="nav-link-editorial">About</a></li>
+          <li><a href="projects.html" class="nav-link-editorial active" aria-current="page">Projects</a></li>
+          <li><a href="services.html" class="nav-link-editorial">Services</a></li>
+          <li><a href="news.html" class="nav-link-editorial">News</a></li>
+          <li><a href="careers.html" class="nav-link-editorial">Careers</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-editorial btn-editorial--primary btn-editorial--sm header-cta-desktop"
+          data-magnetic data-bs-toggle="modal" data-bs-target="#consultationModal">
+          Bắt đầu dự án <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="mobile-menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" aria-hidden="true">
+    <ul class="mobile-drawer-nav">
+      <li><a href="index.html" class="mobile-drawer-link">Home</a></li>
+      <li><a href="about.html" class="mobile-drawer-link">About</a></li>
+      <li><a href="projects.html" class="mobile-drawer-link active">Projects</a></li>
+      <li><a href="services.html" class="mobile-drawer-link">Services</a></li>
+      <li><a href="news.html" class="mobile-drawer-link">News</a></li>
+      <li><a href="careers.html" class="mobile-drawer-link">Careers</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <button type="button" class="btn-editorial btn-editorial--yellow w-100" data-bs-toggle="modal"
+        data-bs-target="#consultationModal">Đặt lịch tư vấn chiến dịch →</button>
+      <a href="https://www.facebook.com/share/1AdWHopJxa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+        class="footer-social-btn justify-content-center">Facebook Fanpage Bee Agency ↗</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero page-hero--glow">
+      <div class="editorial-container">
+        <span class="eyebrow">Case Studies</span>
+        <h1 class="page-hero-title split-reveal" data-hero-reveal>
+          <span class="split-line"><span class="split-line-inner">Những chiến dịch</span></span>
+          <span class="split-line"><span class="split-line-inner">chứng minh bằng</span></span>
+          <span class="split-line"><span class="split-line-inner">con số thực tế.</span></span>
+        </h1>
+        <p class="page-hero-desc" data-reveal>
+          Mỗi dự án là một bài toán tăng trưởng riêng biệt — nơi chiến lược, sáng tạo và tối ưu chuyển đổi kết hợp chặt
+          chẽ. Nhấn vào từng thẻ để xem chi tiết Case Study.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filter & Projects Grid -->
+    <section class="section-pad">
+      <div class="editorial-container">
+        <div class="projects-toolbar" data-reveal>
+          <div class="filter-bar" data-filter-bar data-filter-target="projectsGrid">
+            <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="branding">Branding</button>
+            <button type="button" class="filter-btn" data-filter="performance">Performance Marketing</button>
+            <button type="button" class="filter-btn" data-filter="social">Social &amp; Content</button>
+            <button type="button" class="filter-btn" data-filter="production">Creative Production</button>
+          </div>
+          <span class="projects-count" data-filter-count>6 kết quả phù hợp</span>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Case 1 -->
+          <article class="case-card filter-item" data-category="branding,social" data-project-id="solara-skincare"
+            data-cursor="view" data-reveal>
+            <div class="case-card-media curtain-reveal parallax-frame">
+              <!-- [IMAGE PLACEHOLDER]: Replace with actual Solara Botanics project image -->
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=85"
+                alt="Solara Botanics" data-parallax loading="lazy">
+            </div>
+            <div class="case-card-body">
+              <div class="case-card-top">
+                <span class="case-card-brand">Solara Botanics</span>
+                <span class="tag-pill tag-pill--yellow">Branding</span>
+              </div>
+              <h2 class="case-card-title">Tái định vị thương hiệu mỹ phẩm thuần chay cho thế hệ Gen Z</h2>
+              <p class="case-card-summary">Chuẩn hóa Visual Identity tối giản, chiến dịch "Glow Without Noise" và phễu
+                thương mại điện tử D2C.</p>
+              <div class="case-card-footer">
+                <span class="tag-pill">+215% Doanh thu D2C • 3.8x ROAS</span>
+                <span class="case-card-cta">Xem chi tiết →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="case-card filter-item" data-category="performance" data-project-id="kinetix-fintech"
+            data-cursor="view" data-reveal data-reveal-delay="1">
+            <div class="case-card-media curtain-reveal parallax-frame">
+              <!-- [IMAGE PLACEHOLDER]: Replace with actual Kinetix Pay project image -->
+              <img src="https://images.unsplash.com/photo-1556742504-16b083241fab?auto=format&fit=crop&w=1200&q=85"
+                alt="Kinetix Pay" data-parallax loading="lazy">
+            </div>
+            <div class="case-card-body">
+              <div class="case-card-top">
+                <span class="case-card-brand">Kinetix Pay</span>
+                <span class="tag-pill tag-pill--yellow">Performance Marketing</span>
+              </div>
+              <h2 class="case-card-title">Chiến lược tăng trưởng người dùng đa kênh &amp; tối ưu CAC thực chiến</h2>
+              <p class="case-card-summary">Xây dựng Creative Testing Matrix và hệ thống Attribution giúp thu hút 48,500+
+                tài khoản SME.</p>
+              <div class="case-card-footer">
+                <span class="tag-pill">-34% CAC • 4.6x ROAS</span>
+                <span class="case-card-cta">Xem chi tiết →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 3 -->
+          <article class="case-card filter-item" data-category="social,production" data-project-id="aura-coffee"
+            data-cursor="view" data-reveal>
+            <div class="case-card-media curtain-reveal parallax-frame">
+              <!-- [IMAGE PLACEHOLDER]: Replace with actual Aura Roastery project image -->
+              <img src="https://images.unsplash.com/photo-1512034400317-de97d7d6c3ed?auto=format&fit=crop&w=1200&q=85"
+                alt="Aura Roastery" data-parallax loading="lazy">
+            </div>
+            <div class="case-card-body">
+              <div class="case-card-top">
+                <span class="case-card-brand">Aura Roastery</span>
+                <span class="tag-pill tag-pill--yellow">Social &amp; Content</span>
+              </div>
+              <h2 class="case-card-title">Hệ sinh thái nội dung Short-Form &amp; cộng đồng yêu cà phê đặc sản</h2>
+              <p class="case-card-summary">Vận hành TikTok &amp; Reels Studio định kỳ, biến câu chuyện rang xay thủ công
+                thành lưu lượng khách hàng thực.</p>
+              <div class="case-card-footer">
+                <span class="tag-pill">18.2M Views • +140% Store Visits</span>
+                <span class="case-card-cta">Xem chi tiết →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 4 -->
+          <article class="case-card filter-item" data-category="production,branding" data-project-id="velo-mobility"
+            data-cursor="view" data-reveal data-reveal-delay="1">
+            <div class="case-card-media curtain-reveal parallax-frame">
+              <!-- [IMAGE PLACEHOLDER]: Replace with actual Velo Mobility project image -->
+              <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1200&q=85"
+                alt="Velo Urban Mobility" data-parallax loading="lazy">
+            </div>
+            <div class="case-card-body">
+              <div class="case-card-top">
+                <span class="case-card-brand">Velo Urban Mobility</span>
+                <span class="tag-pill tag-pill--yellow">Creative Production</span>
+              </div>
+              <h2 class="case-card-title">Phim thương hiệu &amp; bộ nhận diện ra mắt xe điện đô thị thế hệ mới</h2>
+              <p class="case-card-summary">Sản xuất TVC 60s, Key Visual OOH và chiến dịch PR công nghệ tạo bùng nổ đặt
+                trước.</p>
+              <div class="case-card-footer">
+                <span class="tag-pill">2,400 Pre-orders trong 14 ngày</span>
+                <span class="case-card-cta">Xem chi tiết →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 5 -->
+          <article class="case-card filter-item" data-category="branding" data-project-id="nordic-living"
+            data-cursor="view" data-reveal>
+            <div class="case-card-media curtain-reveal parallax-frame">
+              <!-- [IMAGE PLACEHOLDER]: Replace with actual Moda Living Space project image -->
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85"
+                alt="Moda Living Space" data-parallax loading="lazy">
+            </div>
+            <div class="case-card-body">
+              <div class="case-card-top">
+                <span class="case-card-brand">Moda Living Space</span>
+                <span class="tag-pill tag-pill--yellow">Branding</span>
+              </div>
+              <h2 class="case-card-title">Tái thiết kế trải nghiệm thương hiệu nội thất kiến trúc đương đại</h2>
+              <p class="case-card-summary">Brand Guideline chuẩn biên tập, Lookbook số và chiến dịch tiếp cận giới kiến
+                trúc sư &amp; chủ đầu tư.</p>
+              <div class="case-card-footer">
+                <span class="tag-pill">+180% Qualified Leads</span>
+                <span class="case-card-cta">Xem chi tiết →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 6 -->
+          <article class="case-card filter-item" data-category="performance,social" data-project-id="pulse-tech"
+            data-cursor="view" data-reveal data-reveal-delay="1">
+            <div class="case-card-media curtain-reveal parallax-frame">
+              <!-- [IMAGE PLACEHOLDER]: Replace with actual Pulse Workspace project image -->
+              <img src="https://images.unsplash.com/photo-1542744173-05336fcc7ad4?auto=format&fit=crop&w=1200&q=85"
+                alt="Pulse Workspace" data-parallax loading="lazy">
+            </div>
+            <div class="case-card-body">
+              <div class="case-card-top">
+                <span class="case-card-brand">Pulse Workspace</span>
+                <span class="tag-pill tag-pill--yellow">Performance Marketing</span>
+              </div>
+              <h2 class="case-card-title">Chiến dịch Omni-channel thu hút 15,000+ thành viên không gian làm việc</h2>
+              <p class="case-card-summary">Phễu Lead đa điểm chạm Google Search, LinkedIn ABM và Retargeting động tại 3
+                chi nhánh mới.</p>
+              <div class="case-card-footer">
+                <span class="tag-pill">94% Lấp đầy sau 60 ngày</span>
+                <span class="case-card-cta">Xem chi tiết →</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="prefooter-cta">
+      <div class="editorial-container">
+        <div class="prefooter-card" data-reveal>
+          <div>
+            <span class="eyebrow">Your Brand Next</span>
+            <h2 class="prefooter-title">Bạn muốn thương hiệu của mình trở thành Case Study thành công tiếp theo?</h2>
+          </div>
+          <button type="button" class="btn-editorial btn-editorial--primary" data-magnetic data-bs-toggle="modal"
+            data-bs-target="#consultationModal">
+            Trao đổi với đội ngũ chiến lược →
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="editorial-container">
+      <div class="footer-top-cta d-flex flex-wrap align-items-end justify-content-between gap-4">
+        <h2 class="footer-headline mb-0">Let's build what moves <span>your brand</span> forward.</h2>
+        <button type="button" class="btn-editorial btn-editorial--yellow" data-magnetic data-bs-toggle="modal"
+          data-bs-target="#consultationModal">
+          Gửi Brief cho chúng tôi <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="brand-lockup mb-3">
+            <span class="brand-logo-frame"><img src="assets/images/logo.jpg" alt="Bee Agency Logo"
+                class="brand-logo-img"></span>
+            <span class="brand-wordmark footer-wordmark">Bee <span>Agency</span></span>
+          </a>
+          <p class="footer-brand-desc mt-3 mb-4">Creative &amp; Performance Marketing Agency đồng hành cùng doanh nghiệp
+            xây dựng thương hiệu khác biệt và tăng trưởng bền vững.</p>
+          <a href="https://www.facebook.com/share/1AdWHopJxa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+            class="footer-social-btn">Facebook Fanpage Official ↗</a>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h3 class="footer-heading">Sitemap</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="about.html" class="footer-link">About</a></li>
+            <li><a href="projects.html" class="footer-link">Projects</a></li>
+            <li><a href="services.html" class="footer-link">Services</a></li>
+            <li><a href="news.html" class="footer-link">News</a></li>
+            <li><a href="careers.html" class="footer-link">Careers</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h3 class="footer-heading">Dịch vụ</h3>
+          <ul class="footer-links">
+            <li><a href="services.html" class="footer-link">Brand Strategy &amp; Identity</a></li>
+            <li><a href="services.html" class="footer-link">Performance Marketing</a></li>
+            <li><a href="services.html" class="footer-link">Social Media Management</a></li>
+            <li><a href="services.html" class="footer-link">Creative Production</a></li>
+            <li><a href="services.html" class="footer-link">Media Booking &amp; PR</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h3 class="footer-heading">Liên hệ</h3>
+          <ul class="footer-links">
+            <li><span class="footer-link">TP. Hồ Chí Minh, Việt Nam</span></li>
+            <li><a href="mailto:hello@beeagency.vn" class="footer-link">hello@beeagency.vn</a></li>
+            <li><a href="tel:+84901234567" class="footer-link">+84 901 234 567</a></li>
+            <li><a href="https://www.facebook.com/share/1AdWHopJxa/?mibextid=wwXIfr" target="_blank"
+                rel="noopener noreferrer" class="footer-link">facebook.com/beeagency ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Bee Agency. All rights reserved.</span>
+        <span>Editorial Marketing &amp; Growth Studio</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Detail Modal -->
+  <div class="modal fade editorial-modal" id="caseStudyModal" tabindex="-1" aria-labelledby="caseStudyModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="tag-pill tag-pill--yellow me-2" data-cs-category>Category</span>
+            <span class="project-card-client" data-cs-client>Client</span>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <h2 class="section-title mb-4" id="caseStudyModalLabel" data-cs-title>Case Study Title</h2>
+          <div class="modal-hero-img-wrap"><img src="" alt="" data-cs-image></div>
+          <div class="row g-3 mb-4" data-cs-kpis></div>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <h3 class="h5 fw-bold mb-2">01. Bối cảnh</h3>
+              <p class="text-secondary mb-0" data-cs-background></p>
+            </div>
+            <div class="col-md-4">
+              <h3 class="h5 fw-bold mb-2">02. Thách thức</h3>
+              <p class="text-secondary mb-0" data-cs-challenge></p>
+            </div>
+            <div class="col-md-4">
+              <h3 class="h5 fw-bold mb-2">03. Giải pháp từ Bee Agency</h3>
+              <p class="text-secondary mb-0" data-cs-solution></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consultation Modal -->
+  <div class="modal fade editorial-modal" id="consultationModal" tabindex="-1" aria-labelledby="consultationModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">New Project Inquiry</span>
+            <h2 class="h4 fw-bold mt-2 mb-0" id="consultationModalLabel">Đặt lịch tư vấn chiến dịch cùng Bee Agency</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <form id="consultationForm">
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label fw-semibold" for="consultName">Họ và tên *</label><input
+                  type="text" class="form-control" id="consultName" placeholder="Nguyễn Minh Anh" required></div>
+              <div class="col-md-6"><label class="form-label fw-semibold" for="consultCompany">Thương hiệu / Công ty
+                  *</label><input type="text" class="form-control" id="consultCompany" placeholder="Tên doanh nghiệp"
+                  required></div>
+              <div class="col-md-6"><label class="form-label fw-semibold" for="consultEmail">Email công việc
+                  *</label><input type="email" class="form-control" id="consultEmail" placeholder="name@company.vn"
+                  required></div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="consultService">Hạng mục quan tâm</label>
+                <select class="form-select" id="consultService">
+                  <option value="Branding">Brand Strategy &amp; Identity</option>
+                  <option value="Performance">Performance Marketing</option>
+                  <option value="Social">Social Media &amp; Content</option>
+                  <option value="Production">Creative Production</option>
+                  <option value="IMC">Chiến dịch IMC tổng thể</option>
+                </select>
+              </div>
+              <div class="col-12"><label class="form-label fw-semibold" for="consultBrief">Mục tiêu chiến dịch của bạn
+                  *</label><textarea class="form-control" id="consultBrief" rows="3"
+                  placeholder="Chia sẻ ngắn gọn về sản phẩm, ngân sách dự kiến và thời gian triển khai..."
+                  required></textarea></div>
+              <div class="col-12">
+                <div id="consultationFeedback" class="form-feedback">Cảm ơn bạn đã gửi thông tin! Đội ngũ Strategy
+                  Director của Bee Agency sẽ liên hệ phản hồi trong vòng 24 giờ làm việc.</div>
+              </div>
+              <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                <button type="button" class="btn-editorial btn-editorial--outline btn-editorial--sm"
+                  data-bs-dismiss="modal">Đóng</button>
+                <button type="submit" class="btn-editorial btn-editorial--primary btn-editorial--sm" data-magnetic>Gửi
+                  yêu cầu tư vấn →</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

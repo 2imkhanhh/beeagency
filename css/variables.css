@@ -1,0 +1,86 @@
+/* ==========================================================================
+   BEE AGENCY — DESIGN SYSTEM TOKENS
+   Inspired by editorial Nordic media architecture & Bee Agency brand identity
+   ========================================================================== */
+
+:root {
+  /* Brand Palette (Derived from Bee Agency Logo) */
+  --color-brand-yellow: #F4C414;
+  --color-brand-yellow-hover: #E5B60D;
+  --color-brand-yellow-soft: #FCE98B;
+  --color-brand-glow: linear-gradient(180deg, #F4C414 0%, #FCE98B 50%, #FFFFFF 100%);
+  --color-brand-glow-radial: radial-gradient(
+    circle at 50% 50%,
+    rgba(244, 196, 20, 0.55) 0%,
+    rgba(252, 233, 139, 0.32) 38%,
+    rgba(255, 255, 255, 0) 72%
+  );
+
+  /* Ink & Neutrals */
+  --color-ink: #0A0A0A;
+  --color-ink-soft: #161614;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #FAF9F5;
+  --color-surface-tint: #F3F1E8;
+  --color-text-secondary: #4A4A4A;
+  --color-text-muted: #727067;
+  --color-border: #E6E4DC;
+  --color-border-strong: #CFCCC0;
+  --color-border-dark: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(2.65rem, 6.2vw, 6.25rem);
+  --text-h1: clamp(2.35rem, 5vw, 5rem);
+  --text-h2: clamp(1.85rem, 3.5vw, 3.4rem);
+  --text-h3: clamp(1.3rem, 1.9vw, 1.85rem);
+  --text-h4: clamp(1.1rem, 1.3vw, 1.35rem);
+  --text-manifesto: clamp(1.5rem, 3.1vw, 3rem);
+  --text-lead: clamp(1.05rem, 1.35vw, 1.3rem);
+  --text-body: clamp(0.95rem, 1vw, 1.05rem);
+  --text-small: 0.875rem;
+  --text-eyebrow: 0.75rem;
+
+  /* Layout & Spacing */
+  --container-max: 1440px;
+  --container-pad-x: clamp(1.25rem, 4vw, 3.75rem);
+  --space-section: clamp(4.5rem, 8.5vw, 8.5rem);
+  --space-section-sm: clamp(3rem, 5.5vw, 5.25rem);
+  --header-height: 86px;
+  --header-height-scrolled: 68px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Easing & Durations */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-split: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 0.3s;
+  --duration-base: 0.6s;
+  --duration-slow: 0.9s;
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-floating: 20;
+  --z-header: 1030;
+  --z-drawer: 1045;
+  --z-progress: 1060;
+  --z-curtain: 1080;
+  --z-preloader: 1090;
+  --z-cursor: 1100;
+}
+
+/* Scale up smoothly on 2K / 4K ultrawide displays */
+@media (min-width: 1920px) {
+  :root {
+    --container-max: 1640px;
+  }
+}
+

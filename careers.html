@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers - Bee Agency</title>
+  <meta name="description"
+    content="Cơ hội nghề nghiệp, môi trường làm việc sáng tạo và văn hóa tăng trưởng cùng Bee Agency.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/careers.css">
+</head>
+
+<body class="page-careers">
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="editorial-container header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Bee Agency Home">
+        <span class="brand-logo-frame"><img src="assets/images/logo.jpg" alt="Bee Agency Logo"
+            class="brand-logo-img"></span>
+        <span class="brand-wordmark">Bee <span>Agency</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link-editorial">Home</a></li>
+          <li><a href="about.html" class="nav-link-editorial">About</a></li>
+          <li><a href="projects.html" class="nav-link-editorial">Projects</a></li>
+          <li><a href="services.html" class="nav-link-editorial">Services</a></li>
+          <li><a href="news.html" class="nav-link-editorial">News</a></li>
+          <li><a href="careers.html" class="nav-link-editorial active" aria-current="page">Careers</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-editorial btn-editorial--primary btn-editorial--sm header-cta-desktop"
+          data-magnetic data-bs-toggle="modal" data-bs-target="#consultationModal">
+          Bắt đầu dự án <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="mobile-menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" aria-hidden="true">
+    <ul class="mobile-drawer-nav">
+      <li><a href="index.html" class="mobile-drawer-link">Home</a></li>
+      <li><a href="about.html" class="mobile-drawer-link">About</a></li>
+      <li><a href="projects.html" class="mobile-drawer-link">Projects</a></li>
+      <li><a href="services.html" class="mobile-drawer-link">Services</a></li>
+      <li><a href="news.html" class="mobile-drawer-link">News</a></li>
+      <li><a href="careers.html" class="mobile-drawer-link active">Careers</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <button type="button" class="btn-editorial btn-editorial--yellow w-100" data-bs-toggle="modal"
+        data-bs-target="#consultationModal">Đặt lịch tư vấn chiến dịch →</button>
+      <a href="https://www.facebook.com/share/1AdWHopJxa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+        class="footer-social-btn justify-content-center">Facebook Fanpage Bee Agency ↗</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Careers Hero & Culture Mosaic -->
+    <section class="page-hero page-hero--glow">
+      <div class="editorial-container">
+        <span class="eyebrow">Careers at Bee Agency</span>
+        <h1 class="page-hero-title split-reveal" data-hero-reveal>
+          <span class="split-line"><span class="split-line-inner">Nơi những bộ óc</span></span>
+          <span class="split-line"><span class="split-line-inner">tò mò và kỷ luật</span></span>
+          <span class="split-line"><span class="split-line-inner">tạo nên chuẩn mực mới.</span></span>
+        </h1>
+        <p class="page-hero-desc" data-reveal>
+          Tại Bee Agency, chúng tôi trân trọng sự chủ động, thẳng thắn trong phản biện ý tưởng và tạo không gian để mỗi
+          thành viên làm chủ dự án thực tế cùng các thương hiệu lớn.
+        </p>
+
+        <div class="culture-mosaic">
+          <div class="culture-img-box curtain-reveal" data-reveal>
+            <!-- [IMAGE PLACEHOLDER]: Replace with actual agency workshop / culture photo -->
+            <img src="https://images.unsplash.com/photo-1603201667230-bd139210db18?auto=format&fit=crop&w=1400&q=85"
+              alt="Buổi thảo luận sáng tạo tại Bee Agency" loading="lazy">
+          </div>
+          <div class="culture-img-box culture-img-box--tall curtain-reveal" data-reveal data-reveal-delay="1">
+            <!-- [IMAGE PLACEHOLDER]: Replace with actual studio interior / workspace photo -->
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85"
+              alt="Không gian studio mở Bee Agency" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits & Work Environment -->
+    <section class="section-pad surface-warm border-bottom-subtle">
+      <div class="editorial-container">
+        <div class="mb-5" data-reveal>
+          <span class="eyebrow">Why Bee Agency</span>
+          <h2 class="section-title mt-3 mb-0">Quyền lợi &amp; Văn hóa làm việc</h2>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card" data-reveal>
+            <span class="benefit-tag">01 / Flexibility</span>
+            <h3 class="benefit-title">Hybrid Working linh hoạt</h3>
+            <p class="benefit-desc">Chủ động kết hợp làm việc tại studio trung tâm và làm việc từ xa 2 ngày/tuần để tối
+              ưu sự tập trung sáng tạo.</p>
+          </article>
+
+          <article class="benefit-card" data-reveal data-reveal-delay="1">
+            <span class="benefit-tag">02 / Growth</span>
+            <h3 class="benefit-title">Ngân sách học tập hàng năm</h3>
+            <p class="benefit-desc">Tài trợ 100% chi phí khóa học chuyên môn, chứng chỉ Meta/Google và sách tham khảo
+              cho mọi thành viên.</p>
+          </article>
+
+          <article class="benefit-card" data-reveal data-reveal-delay="2">
+            <span class="benefit-tag">03 / Reward</span>
+            <h3 class="benefit-title">Thưởng theo hiệu suất dự án</h3>
+            <p class="benefit-desc">Lộ trình đánh giá minh bạch 6 tháng/lần cùng chính sách chia sẻ thưởng KPI chiến
+              dịch rõ ràng.</p>
+          </article>
+
+          <article class="benefit-card" data-reveal>
+            <span class="benefit-tag">04 / Wellbeing</span>
+            <h3 class="benefit-title">Bảo hiểm sức khỏe cao cấp</h3>
+            <p class="benefit-desc">Gói bảo hiểm chăm sóc sức khỏe toàn diện, khám tổng quát định kỳ và nghỉ phép sinh
+              nhật có lương.</p>
+          </article>
+
+          <article class="benefit-card" data-reveal data-reveal-delay="1">
+            <span class="benefit-tag">05 / Craft</span>
+            <h3 class="benefit-title">Thiết bị &amp; Studio chuẩn xịn</h3>
+            <p class="benefit-desc">Trang bị MacBook / màn hình đồ họa chuẩn màu, tài khoản công cụ thiết kế, dữ liệu và
+              AI bản quyền.</p>
+          </article>
+
+          <article class="benefit-card" data-reveal data-reveal-delay="2">
+            <span class="benefit-tag">06 / Culture</span>
+            <h3 class="benefit-title">Không gian mở, tôn trọng ý kiến</h3>
+            <p class="benefit-desc">Văn hóa phẳng không rào cản cấp bậc: ý tưởng tốt nhất luôn được lắng nghe bất kể
+              thâm niên.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Positions List with Department Filter -->
+    <section class="section-pad">
+      <div class="editorial-container">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4" data-reveal>
+          <div>
+            <span class="eyebrow">Open Positions</span>
+            <h2 class="section-title mt-3 mb-0">Vị trí đang tuyển dụng</h2>
+          </div>
+          <span class="text-muted fw-semibold" data-filter-count>6 vị trí đang mở</span>
+        </div>
+
+        <div class="filter-bar mb-5" data-filter-bar data-filter-target="jobsList" data-reveal>
+          <button type="button" class="filter-btn is-active" data-filter="all">All Departments</button>
+          <button type="button" class="filter-btn" data-filter="strategy">Strategy &amp; Account</button>
+          <button type="button" class="filter-btn" data-filter="creative">Creative &amp; Design</button>
+          <button type="button" class="filter-btn" data-filter="performance">Performance &amp; Media</button>
+          <button type="button" class="filter-btn" data-filter="production">Production</button>
+        </div>
+
+        <div class="jobs-list" id="jobsList">
+          <div class="job-row filter-item" data-category="strategy" data-reveal>
+            <div>
+              <h3 class="job-title">Senior Brand Strategist</h3>
+              <span class="job-level">3+ năm kinh nghiệm • IMC &amp; Brand Architecture</span>
+            </div>
+            <div class="job-meta-cell"><span class="tag-pill">Strategy &amp; Account</span></div>
+            <div class="job-meta-cell">Full-time / Hybrid</div>
+            <div class="job-meta-cell job-location-cell">TP. Hồ Chí Minh</div>
+            <div>
+              <button type="button" class="btn-editorial btn-editorial--primary btn-editorial--sm" data-magnetic
+                data-apply-role="Senior Brand Strategist">
+                Ứng tuyển ngay →
+              </button>
+            </div>
+          </div>
+
+          <div class="job-row filter-item" data-category="creative" data-reveal>
+            <div>
+              <h3 class="job-title">Art Director (Editorial &amp; Brand Identity)</h3>
+              <span class="job-level">3+ năm kinh nghiệm • Visual System &amp; Key Visual</span>
+            </div>
+            <div class="job-meta-cell"><span class="tag-pill">Creative &amp; Design</span></div>
+            <div class="job-meta-cell">Full-time</div>
+            <div class="job-meta-cell job-location-cell">TP. Hồ Chí Minh</div>
+            <div>
+              <button type="button" class="btn-editorial btn-editorial--primary btn-editorial--sm" data-magnetic
+                data-apply-role="Art Director (Editorial &amp; Brand Identity)">
+                Ứng tuyển ngay →
+              </button>
+            </div>
+          </div>
+
+          <div class="job-row filter-item" data-category="performance" data-reveal>
+            <div>
+              <h3 class="job-title">Performance Marketing Specialist</h3>
+              <span class="job-level">2+ năm kinh nghiệm • Meta, Google, TikTok Ads</span>
+            </div>
+            <div class="job-meta-cell"><span class="tag-pill">Performance &amp; Media</span></div>
+            <div class="job-meta-cell">Full-time / Hybrid</div>
+            <div class="job-meta-cell job-location-cell">TP. Hồ Chí Minh</div>
+            <div>
+              <button type="button" class="btn-editorial btn-editorial--primary btn-editorial--sm" data-magnetic
+                data-apply-role="Performance Marketing Specialist">
+                Ứng tuyển ngay →
+              </button>
+            </div>
+          </div>
+
+          <div class="job-row filter-item" data-category="creative" data-reveal>
+            <div>
+              <h3 class="job-title">Senior Copywriter &amp; Content Strategist</h3>
+              <span class="job-level">2–4 năm kinh nghiệm • Social &amp; Storytelling</span>
+            </div>
+            <div class="job-meta-cell"><span class="tag-pill">Creative &amp; Design</span></div>
+            <div class="job-meta-cell">Full-time / Hybrid</div>
+            <div class="job-meta-cell job-location-cell">TP. Hồ Chí Minh</div>
+            <div>
+              <button type="button" class="btn-editorial btn-editorial--primary btn-editorial--sm" data-magnetic
+                data-apply-role="Senior Copywriter &amp; Content Strategist">
+                Ứng tuyển ngay →
+              </button>
+            </div>
+          </div>
+
+          <div class="job-row filter-item" data-category="production" data-reveal>
+            <div>
+              <h3 class="job-title">Short-Form Video Producer &amp; Editor</h3>
+              <span class="job-level">1–3 năm kinh nghiệm • Reels, TikTok &amp; Studio</span>
+            </div>
+            <div class="job-meta-cell"><span class="tag-pill">Production</span></div>
+            <div class="job-meta-cell">Full-time</div>
+            <div class="job-meta-cell job-location-cell">TP. Hồ Chí Minh</div>
+            <div>
+              <button type="button" class="btn-editorial btn-editorial--primary btn-editorial--sm" data-magnetic
+                data-apply-role="Short-Form Video Producer &amp; Editor">
+                Ứng tuyển ngay →
+              </button>
+            </div>
+          </div>
+
+          <div class="job-row filter-item" data-category="strategy" data-reveal>
+            <div>
+              <h3 class="job-title">Account Executive (Client Growth)</h3>
+              <span class="job-level">1–2 năm kinh nghiệm • Điều phối dự án Agency</span>
+            </div>
+            <div class="job-meta-cell"><span class="tag-pill">Strategy &amp; Account</span></div>
+            <div class="job-meta-cell">Full-time</div>
+            <div class="job-meta-cell job-location-cell">TP. Hồ Chí Minh</div>
+            <div>
+              <button type="button" class="btn-editorial btn-editorial--primary btn-editorial--sm" data-magnetic
+                data-apply-role="Account Executive (Client Growth)">
+                Ứng tuyển ngay →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-footer CTA -->
+    <section class="prefooter-cta">
+      <div class="editorial-container">
+        <div class="prefooter-card" data-reveal>
+          <div>
+            <span class="eyebrow">Open Application</span>
+            <h2 class="prefooter-title">Chưa thấy vị trí khớp hoàn toàn? Gửi Portfolio của bạn cho chúng tôi.</h2>
+          </div>
+          <button type="button" class="btn-editorial btn-editorial--primary" data-magnetic
+            data-apply-role="Ứng viên Portfolio tự do">
+            Gửi hồ sơ mở →
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="editorial-container">
+      <div class="footer-top-cta d-flex flex-wrap align-items-end justify-content-between gap-4">
+        <h2 class="footer-headline mb-0">Let's build what moves <span>your brand</span> forward.</h2>
+        <button type="button" class="btn-editorial btn-editorial--yellow" data-magnetic data-bs-toggle="modal"
+          data-bs-target="#consultationModal">
+          Gửi Brief cho chúng tôi <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="brand-lockup mb-3">
+            <span class="brand-logo-frame"><img src="assets/images/logo.jpg" alt="Bee Agency Logo"
+                class="brand-logo-img"></span>
+            <span class="brand-wordmark footer-wordmark">Bee <span>Agency</span></span>
+          </a>
+          <p class="footer-brand-desc mt-3 mb-4">Creative &amp; Performance Marketing Agency đồng hành cùng doanh nghiệp
+            xây dựng thương hiệu khác biệt và tăng trưởng bền vững.</p>
+          <a href="https://www.facebook.com/share/1AdWHopJxa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+            class="footer-social-btn">Facebook Fanpage Official ↗</a>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h3 class="footer-heading">Sitemap</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="about.html" class="footer-link">About</a></li>
+            <li><a href="projects.html" class="footer-link">Projects</a></li>
+            <li><a href="services.html" class="footer-link">Services</a></li>
+            <li><a href="news.html" class="footer-link">News</a></li>
+            <li><a href="careers.html" class="footer-link">Careers</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h3 class="footer-heading">Dịch vụ</h3>
+          <ul class="footer-links">
+            <li><a href="services.html" class="footer-link">Brand Strategy &amp; Identity</a></li>
+            <li><a href="services.html" class="footer-link">Performance Marketing</a></li>
+            <li><a href="services.html" class="footer-link">Social Media Management</a></li>
+            <li><a href="services.html" class="footer-link">Creative Production</a></li>
+            <li><a href="services.html" class="footer-link">Media Booking &amp; PR</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h3 class="footer-heading">Liên hệ</h3>
+          <ul class="footer-links">
+            <li><span class="footer-link">TP. Hồ Chí Minh, Việt Nam</span></li>
+            <li><a href="mailto:hello@beeagency.vn" class="footer-link">hello@beeagency.vn</a></li>
+            <li><a href="tel:+84901234567" class="footer-link">+84 901 234 567</a></li>
+            <li><a href="https://www.facebook.com/share/1AdWHopJxa/?mibextid=wwXIfr" target="_blank"
+                rel="noopener noreferrer" class="footer-link">facebook.com/beeagency ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Bee Agency. All rights reserved.</span>
+        <span>Editorial Marketing &amp; Growth Studio</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Job Application Modal -->
+  <div class="modal fade editorial-modal" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">Application Form</span>
+            <h2 class="h4 fw-bold mt-2 mb-0" id="applyModalLabel">Ứng tuyển vị trí: <span id="applyRoleTitle">Vị
+                trí</span></h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <form id="applyForm">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label fw-semibold" for="applyRoleInput">Vị trí ứng tuyển</label>
+                <input type="text" class="form-control" id="applyRoleInput" readonly>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="applyName">Họ và tên *</label>
+                <input type="text" class="form-control" id="applyName" placeholder="Trần Gia Bảo" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="applyEmail">Email liên hệ *</label>
+                <input type="email" class="form-control" id="applyEmail" placeholder="giabao@email.com" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="applyPhone">Số điện thoại *</label>
+                <input type="tel" class="form-control" id="applyPhone" placeholder="090x xxx xxx" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="applyPortfolio">Link Portfolio / CV (Google Drive, Behance,
+                  Notion) *</label>
+                <input type="url" class="form-control" id="applyPortfolio" placeholder="https://..." required>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold" for="applyMessage">Lời nhắn giới thiệu bản thân</label>
+                <textarea class="form-control" id="applyMessage" rows="3"
+                  placeholder="Chia sẻ ngắn gọn về dự án bạn tự hào nhất hoặc thời gian có thể bắt đầu công việc..."></textarea>
+              </div>
+              <div class="col-12">
+                <div id="applyFeedback" class="form-feedback">
+                  Hồ sơ của bạn đã được gửi thành công! Bộ phận Talent Acquisition của Bee Agency sẽ liên hệ hẹn trao
+                  đổi trong vòng 3 ngày làm việc.
+                </div>
+              </div>
+              <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                <button type="button" class="btn-editorial btn-editorial--outline btn-editorial--sm"
+                  data-bs-dismiss="modal">Đóng</button>
+                <button type="submit" class="btn-editorial btn-editorial--primary btn-editorial--sm" data-magnetic>
+                  Gửi hồ sơ ứng tuyển →
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consultation Modal -->
+  <div class="modal fade editorial-modal" id="consultationModal" tabindex="-1" aria-labelledby="consultationModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">New Project Inquiry</span>
+            <h2 class="h4 fw-bold mt-2 mb-0" id="consultationModalLabel">Đặt lịch tư vấn chiến dịch cùng Bee Agency</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <form id="consultationForm">
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label fw-semibold" for="consultName">Họ và tên *</label><input
+                  type="text" class="form-control" id="consultName" placeholder="Nguyễn Minh Anh" required></div>
+              <div class="col-md-6"><label class="form-label fw-semibold" for="consultCompany">Thương hiệu / Công ty
+                  *</label><input type="text" class="form-control" id="consultCompany" placeholder="Tên doanh nghiệp"
+                  required></div>
+              <div class="col-md-6"><label class="form-label fw-semibold" for="consultEmail">Email công việc
+                  *</label><input type="email" class="form-control" id="consultEmail" placeholder="name@company.vn"
+                  required></div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="consultService">Hạng mục quan tâm</label>
+                <select class="form-select" id="consultService">
+                  <option value="Branding">Brand Strategy &amp; Identity</option>
+                  <option value="Performance">Performance Marketing</option>
+                  <option value="Social">Social Media &amp; Content</option>
+                  <option value="Production">Creative Production</option>
+                  <option value="IMC">Chiến dịch IMC tổng thể</option>
+                </select>
+              </div>
+              <div class="col-12"><label class="form-label fw-semibold" for="consultBrief">Mục tiêu chiến dịch của bạn
+                  *</label><textarea class="form-control" id="consultBrief" rows="3"
+                  placeholder="Chia sẻ ngắn gọn về sản phẩm, ngân sách dự kiến và thời gian triển khai..."
+                  required></textarea></div>
+              <div class="col-12">
+                <div id="consultationFeedback" class="form-feedback">Cảm ơn bạn đã gửi thông tin! Đội ngũ Strategy
+                  Director của Bee Agency sẽ liên hệ phản hồi trong vòng 24 giờ làm việc.</div>
+              </div>
+              <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                <button type="button" class="btn-editorial btn-editorial--outline btn-editorial--sm"
+                  data-bs-dismiss="modal">Đóng</button>
+                <button type="submit" class="btn-editorial btn-editorial--primary btn-editorial--sm" data-magnetic>Gửi
+                  yêu cầu tư vấn →</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

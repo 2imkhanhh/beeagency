@@ -1,0 +1,151 @@
+/* ==========================================================================
+   BEE AGENCY — CAREERS PAGE STYLES (careers.html)
+   ========================================================================== */
+
+.culture-mosaic {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.culture-img-box {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-surface-tint);
+}
+
+.culture-img-box--tall {
+  aspect-ratio: 4 / 3;
+}
+
+.culture-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Benefits Grid */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.benefit-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  transition:
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.benefit-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-brand-yellow-soft);
+  margin-bottom: 1.15rem;
+}
+
+.benefit-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.benefit-desc {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0;
+}
+
+@media (hover: hover) {
+  .benefit-card:hover {
+    border-color: var(--color-ink);
+    transform: translateY(-4px);
+  }
+}
+
+/* Open Roles Editorial Table/List */
+.jobs-list {
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.job-row {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 0.8fr 0.7fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.65rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    padding-left var(--duration-fast) var(--ease-editorial),
+    padding-right var(--duration-fast) var(--ease-editorial);
+}
+
+.job-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.job-level {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.job-meta-cell {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+
+@media (hover: hover) {
+  .job-row:hover {
+    background-color: var(--color-surface-warm);
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Responsive */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .job-row {
+    grid-template-columns: 1.4fr 0.8fr 0.8fr auto;
+  }
+
+  .job-location-cell {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .culture-mosaic {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .job-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 1.5rem 0;
+  }
+}
+
