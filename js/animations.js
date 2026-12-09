@@ -112,53 +112,39 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Custom Magnetic Cursor (Desktop hover + fine pointer only)
+     4. Custom Cursor (Single dot tracking mouse directly via left/top)
      ------------------------------------------------------------------------ */
   function initCustomCursor() {
     if (prefersReducedMotion || !isFinePointer()) return;
 
     let dot = document.querySelector('.custom-cursor-dot');
-    let ring = document.querySelector('.custom-cursor-ring');
 
-    if (!dot || !ring) {
+    if (!dot) {
       dot = document.createElement('div');
       dot.className = 'custom-cursor-dot';
       dot.setAttribute('aria-hidden', 'true');
 
-      ring = document.createElement('div');
-      ring.className = 'custom-cursor-ring';
-      ring.setAttribute('aria-hidden', 'true');
-
       const label = document.createElement('span');
       label.className = 'custom-cursor-label';
-      ring.appendChild(label);
+      dot.appendChild(label);
 
       document.body.appendChild(dot);
-      document.body.appendChild(ring);
     }
 
-    const labelEl = ring.querySelector('.custom-cursor-label');
+    const labelEl = dot.querySelector('.custom-cursor-label');
     document.body.classList.add('has-custom-cursor');
 
     let mouseX = -100;
     let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
     let cursorVisible = false;
-    let rafId = null;
 
-    const lerp = (start, end, factor) => start + (end - start) * factor;
-
-    const renderCursor = () => {
-      ringX = lerp(ringX, mouseX, 0.15);
-      ringY = lerp(ringY, mouseY, 0.15);
-
-      dot.style.setProperty('--cx', `${mouseX}px`);
-      dot.style.setProperty('--cy', `${mouseY}px`);
-      ring.style.setProperty('--rx', `${ringX}px`);
-      ring.style.setProperty('--ry', `${ringY}px`);
-
-      rafId = window.requestAnimationFrame(renderCursor);
+    const hideCursor = () => {
+      cursorVisible = false;
+      document.body.classList.remove(
+        'cursor-visible',
+        'cursor-hover-badge',
+        'cursor-hover-interactive'
+      );
     };
 
     const updateCursorContext = (rawTarget) => {
@@ -176,7 +162,7 @@
       if (badgeTarget) {
         const mode = badgeTarget.getAttribute('data-cursor') || 'view';
         if (labelEl) {
-          labelEl.textContent = mode === 'explore' ? 'EXPLORE' : 'VIEW';
+          labelEl.textContent = mode === 'explore' ? 'ĐỌC' : 'XEM';
         }
         document.body.classList.add('cursor-hover-badge');
         document.body.classList.remove('cursor-hover-interactive');
@@ -188,22 +174,22 @@
       }
     };
 
-    document.addEventListener('mousemove', (event) => {
+    const handleMove = (event) => {
       mouseX = event.clientX;
       mouseY = event.clientY;
 
+      dot.style.setProperty('--cx', `${mouseX}px`);
+      dot.style.setProperty('--cy', `${mouseY}px`);
+
       if (!cursorVisible) {
         cursorVisible = true;
-        ringX = mouseX;
-        ringY = mouseY;
         document.body.classList.add('cursor-visible');
-        if (!rafId) {
-          rafId = window.requestAnimationFrame(renderCursor);
-        }
       }
 
       updateCursorContext(event.target);
-    });
+    };
+
+    window.addEventListener('mousemove', handleMove, { passive: true, capture: true });
 
     window.addEventListener(
       'scroll',
@@ -215,22 +201,19 @@
       { passive: true }
     );
 
-    document.addEventListener('mouseleave', () => {
-      cursorVisible = false;
-      document.body.classList.remove(
-        'cursor-visible',
-        'cursor-hover-badge',
-        'cursor-hover-interactive'
-      );
+    document.addEventListener('mouseleave', hideCursor);
+    document.documentElement.addEventListener('mouseleave', hideCursor);
+    window.addEventListener('blur', hideCursor);
+    window.addEventListener('mouseout', (event) => {
+      if (!event.relatedTarget && !event.toElement) {
+        hideCursor();
+      }
     });
 
     window.addEventListener('resize', () => {
       if (!isFinePointer()) {
-        document.body.classList.remove('has-custom-cursor', 'cursor-visible');
-        if (rafId) {
-          window.cancelAnimationFrame(rafId);
-          rafId = null;
-        }
+        hideCursor();
+        document.body.classList.remove('has-custom-cursor');
       } else {
         document.body.classList.add('has-custom-cursor');
       }

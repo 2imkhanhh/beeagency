@@ -11,7 +11,7 @@
   const CASE_STUDIES = {
     'solara-skincare': {
       client: 'Solara Botanics',
-      category: 'Branding & Launch Campaign',
+      category: 'Thương hiệu & Chiến dịch Ra mắt',
       title: 'Tái định vị thương hiệu mỹ phẩm thuần chay cho thế hệ Gen Z',
       image:
         'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=85',
@@ -20,35 +20,35 @@
       challenge:
         'Thương hiệu thiếu sự đồng nhất giữa nhận diện bao bì, thông điệp truyền thông trên mạng xã hội và trang thương mại điện tử khiến tỷ lệ chuyển đổi ở phễu giữa bị chững lại.',
       solution:
-        'Bee Agency tái cấu trúc Brand Architecture, thiết kế Visual Identity mang hơi thở biên tập hiện đại, kết hợp chiến dịch IMC "Glow Without Noise" cùng 45 Micro-KOLs và phễu Performance Ads đa tầng.',
+        'Bee Agency tái cấu trúc kiến trúc thương hiệu, thiết kế hệ thống nhận diện mang hơi thở biên tập hiện đại, kết hợp chiến dịch truyền thông tích hợp "Tỏa sáng không ồn ào" cùng 45 nhà sáng tạo nội dung và phễu quảng cáo hiệu suất đa tầng.',
       kpis: [
-        { value: '3.8x', label: 'ROAS trung bình 90 ngày đầu' },
-        { value: '+215%', label: 'Tăng trưởng doanh thu D2C' },
+        { value: '3.8x', label: 'Tỷ suất hoàn vốn (ROAS) trung bình 90 ngày đầu' },
+        { value: '+215%', label: 'Tăng trưởng doanh thu bán lẻ trực tiếp' },
         { value: '12.4M', label: 'Lượt tiếp cận tự nhiên & trả phí' },
       ],
     },
     'kinetix-fintech': {
       client: 'Kinetix Pay',
-      category: 'Performance Marketing',
-      title: 'Chiến lược tăng trưởng người dùng đa kênh & tối ưu CAC thực chiến',
+      category: 'Quảng cáo Hiệu suất',
+      title: 'Chiến lược tăng trưởng người dùng đa kênh & tối ưu chi phí thu hút khách hàng thực chiến',
       image:
         'https://images.unsplash.com/photo-1556742504-16b083241fab?auto=format&fit=crop&w=1400&q=85',
       background:
-        'Kinetix Pay — nền tảng thanh toán thông minh dành cho SME — mong muốn mở rộng tệp khách hàng doanh nghiệp vừa và nhỏ tại TP.HCM và Hà Nội trong quý 3.',
+        'Kinetix Pay — nền tảng thanh toán thông minh dành cho doanh nghiệp vừa và nhỏ — mong muốn mở rộng tệp khách hàng doanh nghiệp tại TP.HCM và Hà Nội trong quý 3.',
       challenge:
-        'Chi phí thu hút một người dùng kích hoạt tài khoản (CAC) tăng 40% do cạnh tranh đấu thầu từ khóa và thông điệp quảng cáo còn mang tính kỹ thuật.',
+        'Chi phí thu hút một người dùng kích hoạt tài khoản tăng 40% do cạnh tranh đấu thầu từ khóa và thông điệp quảng cáo còn mang tính kỹ thuật.',
       solution:
-        'Chúng tôi xây dựng lại bộ Creative Testing Matrix theo từng ngành hàng, tích hợp Landing Page chuyển đổi cao cùng hệ thống theo dõi Attribution Real-time trên Meta, Google Search & LinkedIn.',
+        'Chúng tôi xây dựng lại ma trận thử nghiệm sáng tạo theo từng ngành hàng, tích hợp trang đích chuyển đổi cao cùng hệ thống theo dõi đóng góp đa kênh theo thời gian thực trên Meta, Google Search & LinkedIn.',
       kpis: [
-        { value: '-34%', label: 'Giảm chi phí mỗi lượt kích hoạt (CAC)' },
-        { value: '48,500+', label: 'Tài khoản SME đăng ký mới' },
-        { value: '4.6x', label: 'Tỷ suất lợi nhuận trên chi phí QC' },
+        { value: '-34%', label: 'Giảm chi phí mỗi lượt kích hoạt' },
+        { value: '48,500+', label: 'Tài khoản doanh nghiệp đăng ký mới' },
+        { value: '4.6x', label: 'Tỷ suất lợi nhuận trên chi phí quảng cáo' },
       ],
     },
     'aura-coffee': {
       client: 'Aura Roastery',
-      category: 'Social & Content',
-      title: 'Hệ sinh thái nội dung Short-Form & cộng đồng yêu cà phê đặc sản',
+      category: 'Mạng xã hội & Nội dung',
+      title: 'Hệ sinh thái nội dung video ngắn & cộng đồng yêu cà phê đặc sản',
       image:
         'https://images.unsplash.com/photo-1512034400317-de97d7d6c3ed?auto=format&fit=crop&w=1400&q=85',
       background:
@@ -56,61 +56,61 @@
       challenge:
         'Nội dung trước đây thiên về chụp ảnh sản phẩm tĩnh, tỷ lệ lưu bài và tương tác tự nhiên thấp, chưa tạo được sự gắn kết với nhóm khách hàng văn phòng sáng tạo.',
       solution:
-        'Bee Agency thiết lập Studio nội dung định kỳ hàng tháng, phát triển series kể chuyện "Behind The Roast" theo ngôn ngữ điện ảnh tối giản kết hợp chiến dịch Check-in cộng đồng cuối tuần.',
+        'Bee Agency thiết lập xưởng nội dung định kỳ hàng tháng, phát triển chuỗi video kể chuyện "Chuyện đằng sau mẻ rang" theo ngôn ngữ điện ảnh tối giản kết hợp chiến dịch trải nghiệm cộng đồng cuối tuần.',
       kpis: [
         { value: '18.2M', label: 'Lượt xem tự nhiên trên TikTok & Reels' },
-        { value: '+140%', label: 'Lượt ghé cửa hàng từ Social' },
+        { value: '+140%', label: 'Lượt ghé cửa hàng từ mạng xã hội' },
         { value: '8.7%', label: 'Tỷ lệ tương tác trung bình' },
       ],
     },
     'velo-mobility': {
       client: 'Velo Urban Mobility',
-      category: 'Creative Production',
+      category: 'Sản xuất Sáng tạo',
       title: 'Phim thương hiệu & bộ nhận diện ra mắt xe điện đô thị thế hệ mới',
       image:
         'https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1400&q=85',
       background:
         'Velo ra mắt dòng xe đạp trợ lực điện thiết kế tối giản dành cho cư dân thành thị hiện đại và cần một chiến dịch tạo dấu ấn thị giác mạnh mẽ ngay từ ngày công bố.',
       challenge:
-        'Làm sao thể hiện tính công nghệ bền vững nhưng vẫn giữ được nét tinh tế, thời trang trong một TVC/Digital Film ngắn 60 giây với ngân sách sản xuất tối ưu.',
+        'Làm sao thể hiện tính công nghệ bền vững nhưng vẫn giữ được nét tinh tế, thời trang trong một phim quảng cáo kỹ thuật số ngắn 60 giây với ngân sách sản xuất tối ưu.',
       solution:
-        'Đội ngũ Creative & Production của Bee Agency thực hiện trọn gói từ Concept, Storyboard, sản xuất Key Visual ngoài trời đến TVC 60s và cắt bản 15s tối ưu cho Digital & DOOH.',
+        'Đội ngũ Sáng tạo & Sản xuất của Bee Agency thực hiện trọn gói từ ý tưởng chủ đạo, kịch bản phân cảnh, sản xuất hình ảnh ngoài trời đến phim 60 giây và cắt bản 15 giây tối ưu cho nền tảng số và màn hình ngoài trời.',
       kpis: [
-        { value: '2,400', label: 'Đơn đặt trước (Pre-order) trong 14 ngày' },
-        { value: '92%', label: 'Tỷ lệ xem trọn vẹn video 15s' },
+        { value: '2,400', label: 'Đơn đặt trước trong 14 ngày' },
+        { value: '92%', label: 'Tỷ lệ xem trọn vẹn video 15 giây' },
         { value: '35+', label: 'Tuyến báo chí & kênh công nghệ đưa tin' },
       ],
     },
     'nordic-living': {
       client: 'Moda Living Space',
-      category: 'Branding',
+      category: 'Thương hiệu',
       title: 'Tái thiết kế trải nghiệm thương hiệu nội thất kiến trúc đương đại',
       image:
         'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85',
       background:
-        'Moda Living Space cung cấp giải pháp nội thất may đo cho căn hộ cao cấp, cần làm mới toàn bộ hệ thống nhận diện và lookbook trực tuyến để tiếp cận giới kiến trúc sư.',
+        'Moda Living Space cung cấp giải pháp nội thất may đo cho căn hộ cao cấp, cần làm mới toàn bộ hệ thống nhận diện và bộ sưu tập trực tuyến để tiếp cận giới kiến trúc sư.',
       challenge:
-        'Hình ảnh cũ chưa truyền tải được sự tinh xảo của vật liệu và tỷ lệ không gian, khiến khách hàng B2B và gia chủ khó cảm nhận giá trị thương hiệu.',
+        'Hình ảnh cũ chưa truyền tải được sự tinh xảo của vật liệu và tỷ lệ không gian, khiến khách hàng doanh nghiệp và gia chủ khó cảm nhận giá trị thương hiệu.',
       solution:
-        'Xây dựng Brand Guideline chuẩn biên tập, bộ Lookbook kiến trúc theo bố cục lưới châu Âu và chiến dịch Lead Generation nhắm đúng chủ đầu tư & KTS nội thất.',
+        'Xây dựng bộ quy chuẩn thương hiệu chuẩn biên tập, bộ ảnh kiến trúc theo bố cục lưới châu Âu và chiến dịch thu hút khách hàng tiềm năng nhắm đúng chủ đầu tư & kiến trúc sư nội thất.',
       kpis: [
         { value: '+180%', label: 'Yêu cầu tư vấn thiết kế chất lượng' },
         { value: '2.9x', label: 'Giá trị hợp đồng trung bình tăng trưởng' },
-        { value: '64%', label: 'Tỷ lệ quay lại xem Lookbook số' },
+        { value: '64%', label: 'Tỷ lệ quay lại xem bộ sưu tập số' },
       ],
     },
     'pulse-tech': {
       client: 'Pulse Workspace',
-      category: 'Performance Marketing',
-      title: 'Chiến dịch Omni-channel thu hút 15,000+ thành viên không gian làm việc',
+      category: 'Quảng cáo Hiệu suất',
+      title: 'Chiến dịch đa kênh thu hút hơn 15.000 thành viên không gian làm việc',
       image:
         'https://images.unsplash.com/photo-1542744173-05336fcc7ad4?auto=format&fit=crop&w=1400&q=85',
       background:
-        'Hệ thống Co-working Space Pulse mở rộng 3 chi nhánh mới và cần lấp đầy công suất văn phòng chia sẻ trong vòng 60 ngày.',
+        'Hệ thống không gian làm việc chung Pulse mở rộng 3 chi nhánh mới và cần lấp đầy công suất văn phòng chia sẻ trong vòng 60 ngày.',
       challenge:
-        'Tệp khách hàng mục tiêu phân mảnh giữa freelancer, startup và các team doanh nghiệp vệ tinh với hành vi tìm kiếm khác nhau.',
+        'Tệp khách hàng mục tiêu phân mảnh giữa người làm tự do, doanh nghiệp khởi nghiệp và các nhóm doanh nghiệp vệ tinh với hành vi tìm kiếm khác nhau.',
       solution:
-        'Thiết lập phễu Lead đa điểm chạm kết hợp Google Search Intent, LinkedIn ABM và chiến dịch Retargeting động với ưu đãi tham quan trải nghiệm miễn phí.',
+        'Thiết lập phễu khách hàng tiềm năng đa điểm chạm kết hợp tìm kiếm theo ý định trên Google, tiếp thị mục tiêu trên LinkedIn và chiến dịch tiếp thị lại động với ưu đãi tham quan trải nghiệm miễn phí.',
       kpis: [
         { value: '94%', label: 'Tỷ lệ lấp đầy sau 60 ngày khai trương' },
         { value: '3,120', label: 'Lượt đặt lịch tham quan không gian' },
@@ -125,26 +125,26 @@
   const NEWS_ARTICLES = [
     {
       id: 'attention-economics-2026',
-      category: 'Market Insights',
-      tag: 'Market Insights',
+      category: 'Xu hướng Thị trường',
+      tag: 'Xu hướng Thị trường',
       date: '28 Tháng 11, 2026',
       readTime: '6 phút đọc',
       featured: true,
-      title: 'Kinh tế học sự chú ý (Attention Economics): Vì sao lượt hiển thị không còn là thước đo vàng?',
+      title: 'Kinh tế học sự chú ý: Vì sao lượt hiển thị không còn là thước đo vàng trong tiếp thị hiện đại?',
       excerpt:
         'Khi người tiêu dùng lướt qua hàng ngàn thông điệp mỗi ngày, chất lượng sự chú ý thực sự mới là yếu tố quyết định hiệu quả đầu tư truyền thông.',
       image:
         'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=85',
       body: [
-        'Trong nhiều năm, các kế hoạch truyền thông thường xoay quanh câu hỏi: làm thế nào để mua được nhiều lượt hiển thị (impressions) nhất với chi phí thấp nhất. Tuy nhiên, dữ liệu đo lường hành vi người dùng tại Việt Nam cho thấy phần lớn quảng cáo chỉ giữ được ánh nhìn chưa đầy 0.8 giây.',
-        'Tại Bee Agency, chúng tôi tiếp cận media planning theo triết lý Attention-First: đánh giá kênh và định dạng dựa trên thời gian tập trung thực tế, mức độ tương tác ngữ cảnh và khả năng gợi nhớ thương hiệu sau 7 ngày.',
+        'Trong nhiều năm, các kế hoạch truyền thông thường xoay quanh câu hỏi: làm thế nào để mua được nhiều lượt hiển thị nhất với chi phí thấp nhất. Tuy nhiên, dữ liệu đo lường hành vi người dùng tại Việt Nam cho thấy phần lớn quảng cáo chỉ giữ được ánh nhìn chưa đầy 0.8 giây.',
+        'Tại Bee Agency, chúng tôi tiếp cận hoạch định truyền thông theo triết lý ưu tiên sự chú ý thực chất: đánh giá kênh và định dạng dựa trên thời gian tập trung thực tế, mức độ tương tác ngữ cảnh và khả năng gợi nhớ thương hiệu sau 7 ngày.',
         'Khi kết hợp sáng tạo tinh gọn trong 2 giây đầu tiên với phân bổ ngân sách dựa trên dữ liệu chuyển đổi thực, các nhãn hàng không chỉ giảm lãng phí ngân sách mà còn xây dựng được tài sản thương hiệu bền vững.',
       ],
     },
     {
       id: 'editorial-brand-identity',
-      category: 'Case Breakdown',
-      tag: 'Case Breakdown',
+      category: 'Phân tích Chiến dịch',
+      tag: 'Phân tích Chiến dịch',
       date: '19 Tháng 11, 2026',
       readTime: '5 phút đọc',
       featured: false,
@@ -154,31 +154,31 @@
       image:
         'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=85',
       body: [
-        'Thị trường mỹ phẩm thường bị bão hòa bởi các thông điệp quá tải chi tiết. Khi bắt tay cùng Solara Botanics, quyết định táo bạo nhất là loại bỏ mọi chi tiết thừa để tập trung vào typography, khoảng trắng và chất liệu hình ảnh chân thực.',
+        'Thị trường mỹ phẩm thường bị bão hòa bởi các thông điệp quá tải chi tiết. Khi bắt tay cùng Solara Botanics, quyết định táo bạo nhất là loại bỏ mọi chi tiết thừa để tập trung vào nghệ thuật chữ, khoảng trắng và chất liệu hình ảnh chân thực.',
         'Kết quả cho thấy tỷ lệ nhấp vào quảng cáo tăng 1.9 lần và thời gian người dùng ở lại trang sản phẩm tăng từ 42 giây lên 2 phút 15 giây.',
       ],
     },
     {
       id: 'bee-agency-studio-expansion',
-      category: 'Agency News',
-      tag: 'Agency News',
+      category: 'Tin Bee Agency',
+      tag: 'Tin Bee Agency',
       date: '11 Tháng 11, 2026',
       readTime: '3 phút đọc',
       featured: false,
-      title: 'Bee Agency mở rộng Creative Studio tích hợp dữ liệu tại TP. Hồ Chí Minh',
+      title: 'Bee Agency mở rộng Studio sáng tạo tích hợp dữ liệu tại TP. Hồ Chí Minh',
       excerpt:
-        'Không gian làm việc mới kết nối trực tiếp đội ngũ Strategy, Creative Production và Performance Media dưới một mái nhà.',
+        'Không gian làm việc mới kết nối trực tiếp đội ngũ Chiến lược, Sản xuất Sáng tạo và Quảng cáo Hiệu suất dưới một mái nhà.',
       image:
         'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85',
       body: [
-        'Nhằm rút ngắn chu kỳ từ ý tưởng sáng tạo đến tối ưu hiệu suất thực tế, Bee Agency chính thức đưa vào vận hành khu vực Production & Content Lab mới ngay tại trung tâm TP.HCM.',
+        'Nhằm rút ngắn chu kỳ từ ý tưởng sáng tạo đến tối ưu hiệu suất thực tế, Bee Agency chính thức đưa vào vận hành khu vực xưởng sản xuất và phòng nghiên cứu nội dung mới ngay tại trung tâm TP.HCM.',
         'Mô hình tích hợp này cho phép các thương hiệu thử nghiệm hàng chục biến thể hình ảnh và video ngắn chỉ trong 72 giờ dựa trên phản hồi dữ liệu thực tế.',
       ],
     },
     {
       id: 'short-form-storytelling-playbook',
-      category: 'Market Insights',
-      tag: 'Market Insights',
+      category: 'Xu hướng Thị trường',
+      tag: 'Xu hướng Thị trường',
       date: '02 Tháng 11, 2026',
       readTime: '7 phút đọc',
       featured: false,
@@ -188,49 +188,49 @@
       image:
         'https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1200&q=85',
       body: [
-        'Bắt trend giúp tăng view tức thời, nhưng chính cấu trúc kể chuyện có dấu ấn riêng mới tạo ra cộng đồng trung thành. Bài viết tổng hợp khung sản xuất 3 nhịp: Hook thị giác, Giá trị cốt lõi và Dấu ấn âm thanh/nhận diện.',
+        'Bắt trào lưu giúp tăng lượt xem tức thời, nhưng chính cấu trúc kể chuyện có dấu ấn riêng mới tạo ra cộng đồng trung thành. Bài viết tổng hợp khung sản xuất 3 nhịp: điểm thu hút thị giác, giá trị cốt lõi và dấu ấn âm thanh nhận diện.',
       ],
     },
     {
       id: 'kinetix-cac-optimization',
-      category: 'Case Breakdown',
-      tag: 'Case Breakdown',
+      category: 'Phân tích Chiến dịch',
+      tag: 'Phân tích Chiến dịch',
       date: '24 Tháng 10, 2026',
       readTime: '5 phút đọc',
       featured: false,
-      title: 'Cách Kinetix Pay cắt giảm 34% chi phí CAC nhờ tái cấu trúc Creative Testing Matrix',
+      title: 'Cách Kinetix Pay cắt giảm 34% chi phí thu hút khách hàng nhờ tái cấu trúc ma trận thử nghiệm sáng tạo',
       excerpt:
-        'Phân tích chi tiết cách phân nhóm thông điệp theo từng chân dung chủ doanh nghiệp SME và tối ưu landing page.',
+        'Phân tích chi tiết cách phân nhóm thông điệp theo từng chân dung chủ doanh nghiệp vừa và nhỏ và tối ưu trang đích.',
       image:
         'https://images.unsplash.com/photo-1556742504-16b083241fab?auto=format&fit=crop&w=1200&q=85',
       body: [
-        'Thay vì chạy một thông điệp chung cho mọi ngành hàng, chúng tôi tách 6 kịch bản giá trị cho F&B, bán lẻ thời trang và dịch vụ B2B, giúp tăng gấp đôi tỷ lệ hoàn tất đăng ký.',
+        'Thay vì chạy một thông điệp chung cho mọi ngành hàng, chúng tôi tách 6 kịch bản giá trị cho ẩm thực, bán lẻ thời trang và dịch vụ doanh nghiệp, giúp tăng gấp đôi tỷ lệ hoàn tất đăng ký.',
       ],
     },
     {
       id: 'creative-director-perspective',
-      category: 'Agency News',
-      tag: 'Agency News',
+      category: 'Tin Bee Agency',
+      tag: 'Tin Bee Agency',
       date: '15 Tháng 10, 2026',
       readTime: '4 phút đọc',
       featured: false,
-      title: 'Bàn tròn sáng tạo: Giữ tâm trí cởi mở giữa kỷ nguyên AI & tự động hóa',
+      title: 'Bàn tròn sáng tạo: Giữ tâm trí cởi mở giữa kỷ nguyên trí tuệ nhân tạo & tự động hóa',
       excerpt:
-        'Công nghệ giúp tăng tốc quy trình sản xuất, nhưng thấu cảm văn hóa bản địa vẫn là hạt nhân không thể thay thế của người làm Marketing.',
+        'Công nghệ giúp tăng tốc quy trình sản xuất, nhưng thấu cảm văn hóa bản địa vẫn là hạt nhân không thể thay thế của người làm tiếp thị.',
       image:
         'https://images.unsplash.com/photo-1603201667230-bd139210db18?auto=format&fit=crop&w=1200&q=85',
       body: [
-        'Đội ngũ sáng tạo tại Bee Agency chia sẻ cách ứng dụng công cụ phân tích dữ liệu và AI vào giai đoạn nghiên cứu nhanh để dành nhiều thời gian hơn cho việc tinh chỉnh cảm xúc và chiều sâu câu chuyện.',
+        'Đội ngũ sáng tạo tại Bee Agency chia sẻ cách ứng dụng công cụ phân tích dữ liệu và trí tuệ nhân tạo vào giai đoạn nghiên cứu nhanh để dành nhiều thời gian hơn cho việc tinh chỉnh cảm xúc và chiều sâu câu chuyện.',
       ],
     },
     {
       id: 'b2b-media-booking-guide',
-      category: 'Market Insights',
-      tag: 'Market Insights',
+      category: 'Xu hướng Thị trường',
+      tag: 'Xu hướng Thị trường',
       date: '06 Tháng 10, 2026',
       readTime: '6 phút đọc',
       featured: false,
-      title: 'Media Booking thông minh cho nhãn hàng tầm trung: Phân bổ ngân sách 70-20-10',
+      title: 'Đặt lịch truyền thông thông minh cho nhãn hàng tầm trung: Phân bổ ngân sách 70-20-10',
       excerpt:
         'Công thức cân bằng giữa kênh mang lại chuyển đổi tức thì, kênh mở rộng nhận biết và quỹ thử nghiệm định dạng mới.',
       image:
@@ -241,30 +241,30 @@
     },
     {
       id: 'annual-agency-retreat-2026',
-      category: 'Agency News',
-      tag: 'Agency News',
+      category: 'Tin Bee Agency',
+      tag: 'Tin Bee Agency',
       date: '22 Tháng 09, 2026',
       readTime: '3 phút đọc',
       featured: false,
-      title: 'Bee Agency Workshop 2026: Đồng bộ tư duy Chiến lược & Dữ liệu cho toàn đội ngũ',
+      title: 'Hội thảo nội bộ Bee Agency 2026: Đồng bộ tư duy Chiến lược & Dữ liệu cho toàn đội ngũ',
       excerpt:
         'Ba ngày làm việc chuyên sâu cùng các chuyên gia tăng trưởng để nâng chuẩn quy trình vận hành chiến dịch đa kênh.',
       image:
         'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85',
       body: [
-        'Mỗi thành viên dù ở bộ phận sáng tạo hay media đều cùng ngồi lại trên một bảng số liệu chung để hiểu tác động thực sự của từng ý tưởng lên doanh thu của khách hàng.',
+        'Mỗi thành viên dù ở bộ phận sáng tạo hay truyền thông đều cùng ngồi lại trên một bảng số liệu chung để hiểu tác động thực sự của từng ý tưởng lên doanh thu của khách hàng.',
       ],
     },
     {
       id: 'omni-channel-measurement',
-      category: 'Case Breakdown',
-      tag: 'Case Breakdown',
+      category: 'Phân tích Chiến dịch',
+      tag: 'Phân tích Chiến dịch',
       date: '10 Tháng 09, 2026',
       readTime: '5 phút đọc',
       featured: false,
       title: 'Đo lường đa điểm chạm cho ngành Bán lẻ & Không gian trải nghiệm',
       excerpt:
-        'Kết nối dữ liệu quảng cáo trực tuyến với lưu lượng khách đến showroom thông qua mã ưu đãi và QR động.',
+        'Kết nối dữ liệu quảng cáo trực tuyến với lưu lượng khách đến cửa hàng thông qua mã ưu đãi và mã QR động.',
       image:
         'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85',
       body: [
@@ -644,6 +644,81 @@
   }
 
   /* ------------------------------------------------------------------------
+     7. Stacked Projects Deck Carousel (index.html)
+     ------------------------------------------------------------------------ */
+  function initProjectsDeck() {
+    const stage = document.querySelector('[data-projects-deck]');
+    if (!stage) return;
+
+    const cards = Array.from(stage.querySelectorAll('.deck-card'));
+    const prevBtn = stage.querySelector('[data-deck-prev]');
+    const nextBtn = stage.querySelector('[data-deck-next]');
+    const counterEl = stage.querySelector('[data-deck-counter]');
+    if (!cards.length) return;
+
+    const total = cards.length;
+    let activeIndex = 0;
+    let locked = false;
+
+    const syncPositions = () => {
+      cards.forEach((card, idx) => {
+        const pos = (idx - activeIndex + total) % total;
+        card.setAttribute('data-stack-pos', String(pos));
+      });
+      if (counterEl) {
+        counterEl.textContent = `${activeIndex + 1} / ${total}`;
+      }
+    };
+
+    const goNext = () => {
+      if (locked) return;
+      locked = true;
+      const outgoing = cards[activeIndex];
+      const nextIndex = (activeIndex + 1) % total;
+
+      // Step 1: Dip front card forward slightly while rising cards prepare
+      outgoing.classList.add('is-flipping-back');
+
+      window.setTimeout(() => {
+        // Step 2: Send outgoing card behind to bottom slot & elevate next card
+        activeIndex = nextIndex;
+        outgoing.classList.remove('is-flipping-back');
+        syncPositions();
+
+        window.setTimeout(() => {
+          locked = false;
+        }, 320);
+      }, 170);
+    };
+
+    const goPrev = () => {
+      if (locked) return;
+      locked = true;
+      const prevIndex = (activeIndex - 1 + total) % total;
+      const incoming = cards[prevIndex];
+
+      // Step 1: Swing bottom card slightly out from behind
+      incoming.classList.add('is-flipping-front');
+
+      window.setTimeout(() => {
+        // Step 2: Bring incoming card cleanly to top & step others down
+        activeIndex = prevIndex;
+        incoming.classList.remove('is-flipping-front');
+        syncPositions();
+
+        window.setTimeout(() => {
+          locked = false;
+        }, 320);
+      }, 150);
+    };
+
+    if (nextBtn) nextBtn.addEventListener('click', goNext);
+    if (prevBtn) prevBtn.addEventListener('click', goPrev);
+
+    syncPositions();
+  }
+
+  /* ------------------------------------------------------------------------
      Initialize Core Site Scripts
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
@@ -654,6 +729,7 @@
     initServicesAccordion();
     initNewsController();
     initFormsAndModals();
+    initProjectsDeck();
   });
 })();
 
