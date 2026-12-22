@@ -1,9 +1,3 @@
-/* ==========================================================================
-   BEE AGENCY — MOTION & MICRO-INTERACTIONS SYSTEM
-   GPU-accelerated (transform, opacity, clip-path) | cubic-bezier(0.22, 1, 0.36, 1)
-   ========================================================================== */
-
-/* 1. Top Scroll Progress Bar */
 .scroll-progress-bar {
   position: fixed;
   top: 0;
@@ -90,6 +84,7 @@ html.bee-intro-skip .site-preloader {
   0% {
     transform: scaleX(0);
   }
+
   100% {
     transform: scaleX(1);
   }
@@ -101,6 +96,7 @@ html.bee-intro-skip .site-preloader {
 }
 
 @media (hover: hover) and (pointer: fine) {
+
   body.has-custom-cursor,
   body.has-custom-cursor a,
   body.has-custom-cursor button,
@@ -259,6 +255,10 @@ html.bee-intro-skip .site-preloader {
   color: var(--color-ink);
 }
 
+.surface-dark .manifesto-scrub {
+  color: var(--color-surface);
+}
+
 .scrub-word {
   display: inline-block;
   opacity: var(--word-opacity, 0.18);
@@ -328,6 +328,7 @@ html.bee-intro-skip .site-preloader {
 }
 
 @media (max-width: 1023px) {
+
   .curtain-reveal img,
   .parallax-frame img {
     --parallax-y: 0px;
@@ -355,9 +356,7 @@ html.bee-intro-skip .site-preloader {
     box-shadow: 0 24px 60px rgba(10, 10, 10, 0.22);
     border: 2px solid var(--color-brand-yellow);
     background-color: var(--color-ink);
-    transform: translate3d(var(--preview-x, -400px), var(--preview-y, -400px), 0)
-      rotate(var(--preview-tilt, 0deg))
-      scale(0.88);
+    transform: translate3d(var(--preview-x, -400px), var(--preview-y, -400px), 0) rotate(var(--preview-tilt, 0deg)) scale(0.88);
     transition:
       opacity 0.3s var(--ease-editorial),
       transform 0.35s var(--ease-editorial);
@@ -366,9 +365,7 @@ html.bee-intro-skip .site-preloader {
 
   .hover-preview-card.is-visible {
     opacity: 1;
-    transform: translate3d(var(--preview-x, -400px), var(--preview-y, -400px), 0)
-      rotate(var(--preview-tilt, 0deg))
-      scale(1);
+    transform: translate3d(var(--preview-x, -400px), var(--preview-y, -400px), 0) rotate(var(--preview-tilt, 0deg)) scale(1);
   }
 
   .hover-preview-img {
@@ -452,4 +449,3 @@ body.reduced-motion .scrub-word {
 body.reduced-motion .manifesto-highlight::after {
   --highlight-progress: 1;
 }
-

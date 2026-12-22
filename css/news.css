@@ -9,7 +9,6 @@
   gap: clamp(1.75rem, 4vw, 3.5rem);
   align-items: center;
   background-color: var(--color-surface-warm);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: clamp(1.25rem, 2.5vw, 2rem);
 }

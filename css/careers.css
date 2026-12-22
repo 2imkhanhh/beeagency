@@ -1,7 +1,3 @@
-/* ==========================================================================
-   BEE AGENCY — CAREERS PAGE STYLES (careers.html)
-   ========================================================================== */
-
 .culture-mosaic {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -35,11 +31,11 @@
 
 .benefit-card {
   background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 4px 20px rgba(10, 10, 10, 0.035);
   transition:
-    border-color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial),
     transform var(--duration-fast) var(--ease-editorial);
 }
 
@@ -70,14 +66,16 @@
 
 @media (hover: hover) {
   .benefit-card:hover {
-    border-color: var(--color-ink);
+    box-shadow: 0 14px 32px rgba(10, 10, 10, 0.07);
     transform: translateY(-4px);
   }
 }
 
-/* Open Roles Editorial Table/List */
+/* Open Roles Editorial Cards */
 .jobs-list {
-  border-top: 1px solid var(--color-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .job-row {
@@ -85,12 +83,13 @@
   grid-template-columns: 1.5fr 0.8fr 0.8fr 0.7fr auto;
   align-items: center;
   gap: 1.25rem;
-  padding: 1.65rem 0.5rem;
-  border-bottom: 1px solid var(--color-border);
+  padding: 1.5rem clamp(1.25rem, 2.5vw, 1.75rem);
+  background-color: var(--color-surface-warm);
+  border-radius: var(--radius-md);
   transition:
     background-color var(--duration-fast) var(--ease-editorial),
-    padding-left var(--duration-fast) var(--ease-editorial),
-    padding-right var(--duration-fast) var(--ease-editorial);
+    box-shadow var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
 }
 
 .job-title {
@@ -148,4 +147,3 @@
     padding: 1.5rem 0;
   }
 }
-

@@ -14,13 +14,17 @@
   top: calc(var(--header-height-scrolled) + 2.5rem);
 }
 
-/* Interactive Accordion + Editorial Hover Rows */
+/* Interactive Accordion + Editorial Hover Cards */
 .services-accordion {
-  border-top: 1px solid var(--color-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .service-item {
-  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface-warm);
+  border-radius: var(--radius-md);
+  padding: 0 clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .service-trigger {

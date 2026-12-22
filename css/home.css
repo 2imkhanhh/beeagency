@@ -1,8 +1,3 @@
-/* ==========================================================================
-   BEE AGENCY — HOME PAGE STYLES (index.html)
-   ========================================================================== */
-
-/* Hero Section with Interactive Brand Glow */
 .home-hero {
   position: relative;
   min-height: min(94vh, 920px);
@@ -17,7 +12,6 @@
     rgba(250, 249, 245, 0.9) 52%,
     var(--color-surface) 100%
   );
-  border-bottom: 1px solid var(--color-border);
 }
 
 .hero-brand-glow {
@@ -71,8 +65,7 @@
   grid-template-columns: 1.1fr 0.9fr;
   gap: clamp(1.75rem, 4vw, 4rem);
   align-items: end;
-  padding-top: 2.25rem;
-  border-top: 1px solid var(--color-border-strong);
+  padding-top: 2rem;
 }
 
 .hero-lead {
@@ -101,19 +94,15 @@
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  margin-top: clamp(3rem, 6vw, 5rem);
-  padding-top: clamp(2.5rem, 5vw, 4rem);
-  border-top: 1px solid var(--color-border);
+  gap: 1.25rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
 }
 
 .metric-item {
-  padding-right: 1rem;
-  border-right: 1px solid var(--color-border);
-}
-
-.metric-item:last-child {
-  border-right: none;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 2.5vw, 2.15rem);
+  box-shadow: 0 2px 18px rgba(10, 10, 10, 0.035);
 }
 
 .metric-value {
@@ -136,6 +125,29 @@
   max-width: 24ch;
 }
 
+.surface-dark .metric-item {
+  background-color: rgba(255, 255, 255, 0.045);
+  box-shadow: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.surface-dark .metric-value {
+  color: var(--color-brand-yellow);
+}
+
+.surface-dark .metric-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (hover: hover) {
+  .surface-dark .metric-item:hover {
+    background-color: rgba(244, 196, 20, 0.09);
+    transform: translateY(-3px);
+  }
+}
+
 /* Stacked Editorial Projects Deck (WPP Media Nordics Inspired) */
 .section-header-row {
   display: flex;
@@ -149,6 +161,20 @@
 .projects-deck-stage {
   position: relative;
   padding-bottom: 54px;
+}
+
+.projects-deck-stage::before {
+  content: '';
+  position: absolute;
+  inset: -4% -6% 4%;
+  background: radial-gradient(
+    ellipse 58% 52% at 50% 45%,
+    rgba(252, 233, 139, 0.35) 0%,
+    rgba(244, 196, 20, 0.08) 48%,
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 0;
 }
 
 .projects-deck {
@@ -347,21 +373,26 @@
   }
 }
 
-/* Core Services Preview (Editorial Hover Rows) */
+/* Core Services Preview (Editorial Hover Cards) */
 .editorial-services-list {
-  border-top: 1px solid var(--color-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .editorial-row {
   display: grid;
-  grid-template-columns: 0.12fr 0.43fr 0.35fr 0.1fr;
+  grid-template-columns: 36px 0.52fr 0.38fr 0.1fr;
   align-items: center;
   gap: 1.5rem;
-  padding: clamp(1.5rem, 3vw, 2.35rem) 0;
-  border-bottom: 1px solid var(--color-border);
+  padding: clamp(1.35rem, 2.5vw, 2rem) clamp(1.25rem, 2.5vw, 2rem);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 14px rgba(10, 10, 10, 0.025);
   transition:
-    border-color var(--duration-fast) var(--ease-editorial),
-    padding-left var(--duration-fast) var(--ease-editorial);
+    background-color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
 }
 
 .editorial-row-num {
@@ -387,6 +418,7 @@
   font-size: 0.9375rem;
   color: var(--color-text-secondary);
   margin: 0;
+  transition: color var(--duration-fast) var(--ease-editorial);
 }
 
 .editorial-row-arrow {
@@ -401,12 +433,14 @@
   transition:
     background-color var(--duration-fast) var(--ease-editorial),
     border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
     transform var(--duration-fast) var(--ease-editorial);
 }
 
 @media (hover: hover) {
   .editorial-row:hover {
-    border-bottom-color: var(--color-ink);
+    box-shadow: 0 14px 34px rgba(10, 10, 10, 0.06);
+    transform: translateY(-2px);
   }
 
   .editorial-row:hover .editorial-row-num {
@@ -430,8 +464,6 @@
   background-color: var(--color-ink);
   color: var(--color-surface);
   padding: clamp(1.5rem, 3vw, 2.4rem) 0;
-  border-top: 1px solid var(--color-border-dark);
-  border-bottom: 1px solid var(--color-border-dark);
 }
 
 .ticker-word {
@@ -513,11 +545,7 @@
 
   .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-  }
-
-  .metric-item:nth-child(2n) {
-    border-right: none;
+    gap: 1.25rem;
   }
 
   .projects-deck {
@@ -529,7 +557,7 @@
   }
 
   .editorial-row {
-    grid-template-columns: 0.1fr 0.45fr 0.35fr 0.1fr;
+    grid-template-columns: 32px 0.54fr 0.36fr 0.1fr;
   }
 }
 
@@ -556,12 +584,11 @@
 
   .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   .metric-item {
-    border-right: none;
-    padding-right: 0;
+    padding: 1.25rem;
   }
 
   .projects-deck-stage {
