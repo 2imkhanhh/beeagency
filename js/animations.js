@@ -251,43 +251,53 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Interactive Brand Glow (Hero on Home)
+     6. Interactive Brand Glow (Home & Subpage Heroes)
      ------------------------------------------------------------------------ */
   function initHeroBrandGlow() {
-    const hero = document.querySelector('.home-hero');
-    const glow = document.querySelector('.hero-brand-glow');
-    if (!hero || !glow || prefersReducedMotion) return;
+    if (prefersReducedMotion) return;
 
-    let targetX = 72;
-    let targetY = 32;
-    let currentX = 72;
-    let currentY = 32;
-    let running = false;
+    const attachGlow = (container, targetEl, defaultX, defaultY) => {
+      let targetX = defaultX;
+      let targetY = defaultY;
+      let currentX = defaultX;
+      let currentY = defaultY;
+      let running = false;
 
-    const tickGlow = () => {
-      currentX += (targetX - currentX) * 0.12;
-      currentY += (targetY - currentY) * 0.12;
+      const tickGlow = () => {
+        currentX += (targetX - currentX) * 0.12;
+        currentY += (targetY - currentY) * 0.12;
 
-      glow.style.setProperty('--glow-x', `${currentX.toFixed(2)}%`);
-      glow.style.setProperty('--glow-y', `${currentY.toFixed(2)}%`);
+        targetEl.style.setProperty('--glow-x', `${currentX.toFixed(2)}%`);
+        targetEl.style.setProperty('--glow-y', `${currentY.toFixed(2)}%`);
 
-      if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
-        window.requestAnimationFrame(tickGlow);
-      } else {
-        running = false;
-      }
+        if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+          window.requestAnimationFrame(tickGlow);
+        } else {
+          running = false;
+        }
+      };
+
+      container.addEventListener('mousemove', (event) => {
+        if (!isFinePointer()) return;
+        const rect = container.getBoundingClientRect();
+        targetX = ((event.clientX - rect.left) / rect.width) * 100;
+        targetY = ((event.clientY - rect.top) / rect.height) * 100;
+
+        if (!running) {
+          running = true;
+          window.requestAnimationFrame(tickGlow);
+        }
+      });
     };
 
-    hero.addEventListener('mousemove', (event) => {
-      if (!isFinePointer()) return;
-      const rect = hero.getBoundingClientRect();
-      targetX = ((event.clientX - rect.left) / rect.width) * 100;
-      targetY = ((event.clientY - rect.top) / rect.height) * 100;
+    const homeHero = document.querySelector('.home-hero');
+    const homeGlow = document.querySelector('.hero-brand-glow');
+    if (homeHero && homeGlow) {
+      attachGlow(homeHero, homeGlow, 72, 32);
+    }
 
-      if (!running) {
-        running = true;
-        window.requestAnimationFrame(tickGlow);
-      }
+    document.querySelectorAll('.page-hero--glow').forEach((subHero) => {
+      attachGlow(subHero, subHero, 82, 22);
     });
   }
 

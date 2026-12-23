@@ -548,10 +548,18 @@ body.drawer-open .site-header .brand-wordmark span {
 }
 
 .page-hero--glow {
-  background: radial-gradient(ellipse 70% 55% at 85% 15%,
-      rgba(252, 233, 139, 0.55) 0%,
-      rgba(244, 196, 20, 0.12) 45%,
-      transparent 75%),
+  background:
+    radial-gradient(
+      circle 520px at var(--glow-x, 82%) var(--glow-y, 22%),
+      rgba(244, 196, 20, 0.45) 0%,
+      rgba(252, 233, 139, 0.32) 38%,
+      rgba(255, 255, 255, 0) 74%
+    ),
+    radial-gradient(
+      circle 380px at 14% 78%,
+      rgba(252, 233, 139, 0.28) 0%,
+      rgba(255, 255, 255, 0) 70%
+    ),
     var(--color-surface);
 }
 
@@ -615,7 +623,12 @@ body.drawer-open .site-header .brand-wordmark span {
   transition:
     background-color var(--duration-fast) var(--ease-editorial),
     color var(--duration-fast) var(--ease-editorial),
-    border-color var(--duration-fast) var(--ease-editorial);
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.filter-btn:active {
+  transform: scale(0.97);
 }
 
 .filter-btn.is-active {
@@ -629,6 +642,7 @@ body.drawer-open .site-header .brand-wordmark span {
     border-color: var(--color-ink);
     color: var(--color-ink);
     background-color: var(--color-brand-yellow-soft);
+    transform: translateY(-2px);
   }
 }
 

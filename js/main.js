@@ -520,8 +520,8 @@
 
       grid.innerHTML = pageItems
         .map(
-          (item) => `
-          <article class="article-card filter-item" data-article-id="${item.id}" data-cursor="explore">
+          (item, idx) => `
+          <article class="article-card filter-item" style="--card-i: ${idx}" data-article-id="${item.id}" data-cursor="explore">
             <div class="article-card-media">
               <!-- [IMAGE PLACEHOLDER]: Replace with actual article cover image -->
               <img src="${item.image}" alt="${item.title}" loading="lazy">

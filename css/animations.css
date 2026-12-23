@@ -245,6 +245,14 @@ html.bee-intro-skip .site-preloader {
   --reveal-delay: 270ms;
 }
 
+[data-reveal-delay="4"] {
+  --reveal-delay: 360ms;
+}
+
+[data-reveal-delay="5"] {
+  --reveal-delay: 450ms;
+}
+
 /* 7. Scroll-Scrub Manifesto Text Highlight */
 .manifesto-scrub {
   font-family: var(--font-display);

@@ -24,14 +24,23 @@
 
 .projects-headline-accent {
   color: var(--color-ink);
-  background: linear-gradient(
+  background-image: linear-gradient(
     180deg,
     transparent 62%,
     var(--color-brand-yellow) 62%,
     var(--color-brand-yellow) 90%,
     transparent 90%
   );
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 100%;
   padding: 0 0.08em;
+  transition: background-size 0.75s var(--ease-editorial) 0.42s;
+}
+
+.split-reveal.is-revealed .projects-headline-accent,
+body.reduced-motion .projects-headline-accent {
+  background-size: 100% 100%;
 }
 
 .projects-hero-media {
@@ -65,6 +74,7 @@
   display: flex;
   flex-direction: column;
   cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-editorial);
 }
 
 .case-card-media {
@@ -100,6 +110,14 @@
 }
 
 @media (hover: hover) {
+  .case-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .case-card:hover .case-card-media.is-revealed img {
+    scale: 1.09;
+  }
+
   .case-card:hover .case-card-title {
     color: var(--color-text-secondary);
   }
