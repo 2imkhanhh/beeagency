@@ -296,7 +296,7 @@
       attachGlow(homeHero, homeGlow, 72, 32);
     }
 
-    document.querySelectorAll('.page-hero--glow').forEach((subHero) => {
+    document.querySelectorAll('.page-hero--glow:not(.detail-hero)').forEach((subHero) => {
       attachGlow(subHero, subHero, 82, 22);
     });
   }

@@ -6,13 +6,15 @@
   'use strict';
 
   /* ------------------------------------------------------------------------
-     Case Studies Data (Projects Modal + Home Featured Cards)
+     Case Studies Data (Projects Detail + Home Featured Cards)
      ------------------------------------------------------------------------ */
   const CASE_STUDIES = {
     'solara-skincare': {
       client: 'Solara Botanics',
       category: 'Thương hiệu & Chiến dịch Ra mắt',
       title: 'Tái định vị thương hiệu mỹ phẩm thuần chay cho thế hệ Gen Z',
+      summary:
+        'Chuẩn hóa nhận diện thị giác tối giản, chiến dịch "Rạng rỡ không ồn ào" và phễu thương mại điện tử trực tiếp.',
       image:
         'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=85',
       background:
@@ -31,6 +33,8 @@
       client: 'Kinetix Pay',
       category: 'Quảng cáo Hiệu suất',
       title: 'Chiến lược tăng trưởng người dùng đa kênh & tối ưu chi phí thu hút khách hàng thực chiến',
+      summary:
+        'Xây dựng ma trận thử nghiệm sáng tạo và hệ thống đo lường giúp thu hút 48.500+ tài khoản doanh nghiệp vừa và nhỏ.',
       image:
         'https://images.unsplash.com/photo-1556742504-16b083241fab?auto=format&fit=crop&w=1400&q=85',
       background:
@@ -49,6 +53,8 @@
       client: 'Aura Roastery',
       category: 'Mạng xã hội & Nội dung',
       title: 'Hệ sinh thái nội dung video ngắn & cộng đồng yêu cà phê đặc sản',
+      summary:
+        'Vận hành phòng sản xuất TikTok & Reels định kỳ, biến câu chuyện rang xay thủ công thành lưu lượng khách hàng thực.',
       image:
         'https://images.unsplash.com/photo-1512034400317-de97d7d6c3ed?auto=format&fit=crop&w=1400&q=85',
       background:
@@ -67,6 +73,8 @@
       client: 'Velo Urban Mobility',
       category: 'Sản xuất Sáng tạo',
       title: 'Phim thương hiệu & bộ nhận diện ra mắt xe điện đô thị thế hệ mới',
+      summary:
+        'Sản xuất phim quảng cáo 60 giây, hình ảnh ngoài trời và chiến dịch báo chí công nghệ tạo bùng nổ đặt trước.',
       image:
         'https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1400&q=85',
       background:
@@ -85,6 +93,8 @@
       client: 'Moda Living Space',
       category: 'Thương hiệu',
       title: 'Tái thiết kế trải nghiệm thương hiệu nội thất kiến trúc đương đại',
+      summary:
+        'Bộ quy chuẩn thương hiệu biên tập, ấn phẩm số và chiến dịch tiếp cận giới kiến trúc sư & chủ đầu tư.',
       image:
         'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85',
       background:
@@ -103,6 +113,8 @@
       client: 'Pulse Workspace',
       category: 'Quảng cáo Hiệu suất',
       title: 'Chiến dịch đa kênh thu hút hơn 15.000 thành viên không gian làm việc',
+      summary:
+        'Phễu khách hàng đa điểm chạm Google Search, LinkedIn và tiếp thị lại động tại 3 chi nhánh mới.',
       image:
         'https://images.unsplash.com/photo-1542744173-05336fcc7ad4?auto=format&fit=crop&w=1400&q=85',
       background:
@@ -323,58 +335,138 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Case Study Modal & Projects Page Filter
+     Shared Horizontal Sliding Carousel (Related Projects / Related Articles)
      ------------------------------------------------------------------------ */
-  function initCaseStudyModal() {
-    const modalEl = document.getElementById('caseStudyModal');
-    if (!modalEl || typeof bootstrap === 'undefined') return;
+  function bindRelatedCarousel(trackEl) {
+    if (!trackEl) return;
+    const stage = trackEl.closest('[data-related-carousel]');
+    if (!stage) return;
 
-    const bsModal = new bootstrap.Modal(modalEl);
+    const prevBtn = stage.querySelector('[data-related-prev]');
+    const nextBtn = stage.querySelector('[data-related-next]');
+    const cards = trackEl.children;
+    if (!cards.length) return;
+
+    let offset = 0;
+
+    const getVisibleCount = () => {
+      const val = parseInt(
+        window.getComputedStyle(trackEl).getPropertyValue('--visible-cards'),
+        10
+      );
+      return Number.isFinite(val) && val > 0 ? val : 1;
+    };
+
+    const syncTrack = () => {
+      const visible = getVisibleCount();
+      const maxOffset = Math.max(0, cards.length - visible);
+      if (offset > maxOffset) offset = maxOffset;
+
+      const cardWidth = cards[0].getBoundingClientRect().width;
+      const gap = parseFloat(window.getComputedStyle(trackEl).columnGap) || 0;
+      const shiftX = offset * (cardWidth + gap);
+      trackEl.style.transform = `translate3d(${-shiftX.toFixed(2)}px, 0, 0)`;
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        const maxOffset = Math.max(0, cards.length - getVisibleCount());
+        if (maxOffset === 0) return;
+        offset = offset > 0 ? offset - 1 : maxOffset;
+        syncTrack();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const maxOffset = Math.max(0, cards.length - getVisibleCount());
+        if (maxOffset === 0) return;
+        offset = offset < maxOffset ? offset + 1 : 0;
+        syncTrack();
+      });
+    }
+
+    window.addEventListener('resize', syncTrack);
+    syncTrack();
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Project Navigation & Detail Page (project-detail.html)
+     ------------------------------------------------------------------------ */
+  function initProjectController() {
+    const navigateToProject = (id) => {
+      if (!CASE_STUDIES[id]) return;
+      window.location.href = `project-detail.html?id=${encodeURIComponent(id)}`;
+    };
+
+    document.querySelectorAll('[data-project-id]').forEach((el) => {
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      if (!el.hasAttribute('role')) el.setAttribute('role', 'link');
+    });
 
     document.addEventListener('click', (event) => {
+      if (event.target.closest('a, button')) return;
       const card = event.target.closest('[data-project-id]');
       if (!card) return;
-
-      const id = card.getAttribute('data-project-id');
-      const data = CASE_STUDIES[id];
-      if (!data) return;
-
-      const setEl = (sel, text) => {
-        const el = modalEl.querySelector(sel);
-        if (el) el.textContent = text;
-      };
-
-      setEl('[data-cs-client]', data.client);
-      setEl('[data-cs-category]', data.category);
-      setEl('[data-cs-title]', data.title);
-      setEl('[data-cs-background]', data.background);
-      setEl('[data-cs-challenge]', data.challenge);
-      setEl('[data-cs-solution]', data.solution);
-
-      const img = modalEl.querySelector('[data-cs-image]');
-      if (img) {
-        img.src = data.image;
-        img.alt = data.title;
-      }
-
-      const kpiContainer = modalEl.querySelector('[data-cs-kpis]');
-      if (kpiContainer) {
-        kpiContainer.innerHTML = data.kpis
-          .map(
-            (kpi) => `
-            <div class="col-md-4">
-              <div class="modal-kpi-box h-100">
-                <div class="modal-kpi-value">${kpi.value}</div>
-                <div class="modal-kpi-label">${kpi.label}</div>
-              </div>
-            </div>
-          `
-          )
-          .join('');
-      }
-
-      bsModal.show();
+      navigateToProject(card.getAttribute('data-project-id'));
     });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const card = event.target.closest('[data-project-id]');
+      if (!card) return;
+      event.preventDefault();
+      navigateToProject(card.getAttribute('data-project-id'));
+    });
+
+    const detailRoot = document.getElementById('projectDetailPage');
+    if (!detailRoot) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedId = params.get('id');
+    const activeId = requestedId && CASE_STUDIES[requestedId] ? requestedId : 'solara-skincare';
+    const data = CASE_STUDIES[activeId];
+
+    document.title = `${data.title} — ${data.client} | Bee Agency`;
+
+    const setEl = (sel, text) => {
+      const el = detailRoot.querySelector(sel);
+      if (el) el.textContent = text;
+    };
+
+    setEl('[data-pd-title]', data.title);
+    setEl('[data-pd-background]', data.background);
+    setEl('[data-pd-challenge]', data.challenge);
+    setEl('[data-pd-solution]', data.solution);
+
+    const img = detailRoot.querySelector('[data-pd-image]');
+    if (img) {
+      img.src = data.image;
+      img.alt = `${data.client} — ${data.title}`;
+    }
+
+    const relatedGrid = document.getElementById('relatedProjectsGrid');
+    if (relatedGrid) {
+      const relatedEntries = Object.entries(CASE_STUDIES).filter(([key]) => key !== activeId);
+
+      relatedGrid.innerHTML = relatedEntries
+        .map(
+          ([key, item]) => `
+          <a href="project-detail.html?id=${encodeURIComponent(key)}" class="case-card" data-cursor="view">
+            <div class="case-card-media parallax-frame">
+              <img src="${item.image}" alt="${item.client}" loading="lazy">
+            </div>
+            <div class="case-card-body">
+              <h3 class="case-card-title">${item.title}</h3>
+              <p class="case-card-summary">${item.summary}</p>
+            </div>
+          </a>
+        `
+        )
+        .join('');
+
+      bindRelatedCarousel(relatedGrid);
+    }
   }
 
   function initSmoothFilterGroup(containerSelector, countSelector) {
@@ -455,53 +547,98 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. News Filter, Pagination & Article Reader Modal (news.html)
+     5. News Filter, Pagination & Article Detail Page (news.html / article-detail.html)
      ------------------------------------------------------------------------ */
   function initNewsController() {
     const grid = document.getElementById('newsGrid');
     const pagination = document.getElementById('newsPagination');
     const filterBar = document.querySelector('[data-news-filter]');
-    const articleModalEl = document.getElementById('articleModal');
+    const detailRoot = document.getElementById('articleDetailPage');
 
     let activeCategory = 'all';
     let currentPage = 1;
     const perPage = 6;
 
-    const openArticleModal = (articleId) => {
-      if (!articleModalEl || typeof bootstrap === 'undefined') return;
-      const article = NEWS_ARTICLES.find((a) => a.id === articleId);
-      if (!article) return;
+    const navigateToArticle = (articleId) => {
+      const exists = NEWS_ARTICLES.some((a) => a.id === articleId);
+      if (!exists) return;
+      window.location.href = `article-detail.html?id=${encodeURIComponent(articleId)}`;
+    };
 
-      const modal = bootstrap.Modal.getOrCreateInstance(articleModalEl);
+    document.querySelectorAll('[data-article-id]').forEach((el) => {
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      if (!el.hasAttribute('role')) el.setAttribute('role', 'link');
+    });
+
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('a, button')) return;
+      const trigger = event.target.closest('[data-article-id]');
+      if (trigger) {
+        navigateToArticle(trigger.getAttribute('data-article-id'));
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const trigger = event.target.closest('[data-article-id]');
+      if (!trigger) return;
+      event.preventDefault();
+      navigateToArticle(trigger.getAttribute('data-article-id'));
+    });
+
+    if (detailRoot) {
+      const params = new URLSearchParams(window.location.search);
+      const requestedId = params.get('id');
+      const article =
+        NEWS_ARTICLES.find((a) => a.id === requestedId) || NEWS_ARTICLES[0];
+
+      document.title = `${article.title} | Bee Agency`;
+
       const setTxt = (sel, val) => {
-        const el = articleModalEl.querySelector(sel);
+        const el = detailRoot.querySelector(sel);
         if (el) el.textContent = val;
       };
 
-      setTxt('[data-art-tag]', article.tag);
-      setTxt('[data-art-date]', article.date);
-      setTxt('[data-art-title]', article.title);
+      setTxt('[data-ad-tag]', article.tag);
+      setTxt('[data-ad-date]', article.date);
+      setTxt('[data-ad-readtime]', article.readTime);
+      setTxt('[data-ad-title]', article.title);
+      setTxt('[data-ad-excerpt]', article.excerpt);
 
-      const img = articleModalEl.querySelector('[data-art-image]');
+      const img = detailRoot.querySelector('[data-ad-image]');
       if (img) {
         img.src = article.image;
         img.alt = article.title;
       }
 
-      const bodyEl = articleModalEl.querySelector('[data-art-body]');
+      const bodyEl = detailRoot.querySelector('[data-ad-body]');
       if (bodyEl) {
         bodyEl.innerHTML = article.body.map((p) => `<p>${p}</p>`).join('');
       }
 
-      modal.show();
-    };
+      const relatedGrid = document.getElementById('relatedArticlesGrid');
+      if (relatedGrid) {
+        const related = NEWS_ARTICLES.filter((a) => a.id !== article.id);
+        relatedGrid.innerHTML = related
+          .map(
+            (item) => `
+            <a href="article-detail.html?id=${encodeURIComponent(item.id)}" class="article-card" data-cursor="explore">
+              <div class="article-card-media">
+                <img src="${item.image}" alt="${item.title}" loading="lazy">
+              </div>
+              <div class="article-meta-line">
+                <span>${item.date}</span>
+              </div>
+              <h3 class="article-card-title">${item.title}</h3>
+              <p class="article-card-excerpt">${item.excerpt}</p>
+            </a>
+          `
+          )
+          .join('');
 
-    document.addEventListener('click', (event) => {
-      const trigger = event.target.closest('[data-article-id]');
-      if (trigger) {
-        openArticleModal(trigger.getAttribute('data-article-id'));
+        bindRelatedCarousel(relatedGrid);
       }
-    });
+    }
 
     if (!grid || !pagination) return;
 
@@ -521,7 +658,7 @@
       grid.innerHTML = pageItems
         .map(
           (item, idx) => `
-          <article class="article-card filter-item" style="--card-i: ${idx}" data-article-id="${item.id}" data-cursor="explore">
+          <article class="article-card filter-item" style="--card-i: ${idx}" data-article-id="${item.id}" data-cursor="explore" tabindex="0" role="link">
             <div class="article-card-media">
               <!-- [IMAGE PLACEHOLDER]: Replace with actual article cover image -->
               <img src="${item.image}" alt="${item.title}" loading="lazy">
@@ -725,7 +862,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     initStickyHeader();
     initMobileDrawer();
-    initCaseStudyModal();
+    initProjectController();
     initSmoothFilterGroup('[data-filter-bar]', '[data-filter-count]');
     initServicesAccordion();
     initNewsController();

@@ -41,12 +41,16 @@
   color: var(--color-text-muted);
 }
 
+.about-hero-media-wrap {
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 48px rgba(10, 10, 10, 0.08);
+}
+
 .about-story-media {
   border-radius: var(--radius-lg);
   overflow: hidden;
   aspect-ratio: 10 / 11;
   background-color: var(--color-surface-tint);
-  box-shadow: 0 20px 48px rgba(10, 10, 10, 0.08);
 }
 
 .about-story-media img {
