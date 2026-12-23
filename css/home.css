@@ -294,11 +294,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
-  font-weight: 700;
   transition:
     transform var(--duration-fast) var(--ease-editorial),
     background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.deck-card-action svg {
+  display: block;
+  width: 18px;
+  height: 18px;
 }
 
 .deck-card-body {
@@ -344,13 +348,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
-  line-height: 1;
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-editorial),
     border-color var(--duration-fast) var(--ease-editorial),
     transform var(--duration-fast) var(--ease-editorial);
+}
+
+.deck-nav-btn svg {
+  display: block;
+  width: 16px;
+  height: 16px;
 }
 
 .deck-counter {
@@ -631,7 +639,11 @@
   .deck-card-action {
     width: 38px;
     height: 38px;
-    font-size: 1rem;
+  }
+
+  .deck-card-action svg {
+    width: 16px;
+    height: 16px;
   }
 
   .deck-controls {

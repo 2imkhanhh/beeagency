@@ -536,10 +536,15 @@
         )
         .join('');
 
+      const arrowLeftSvg =
+        '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m0 0 4-4M3 8l4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const arrowRightSvg =
+        '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
       let paginationHtml = `
         <button type="button" class="page-num-btn" data-page="${currentPage - 1}" ${
         currentPage === 1 ? 'disabled' : ''
-      } aria-label="Trang trước">←</button>
+      } aria-label="Trang trước">${arrowLeftSvg}</button>
       `;
 
       for (let i = 1; i <= totalPages; i += 1) {
@@ -553,7 +558,7 @@
       paginationHtml += `
         <button type="button" class="page-num-btn" data-page="${currentPage + 1}" ${
         currentPage === totalPages ? 'disabled' : ''
-      } aria-label="Trang sau">→</button>
+      } aria-label="Trang sau">${arrowRightSvg}</button>
       `;
 
       pagination.innerHTML = paginationHtml;
