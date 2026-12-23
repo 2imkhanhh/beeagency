@@ -73,44 +73,46 @@
   </div>
 
   <main>
-    <!-- Page Hero -->
-    <section class="page-hero page-hero--glow">
+    <!-- 1. Page Hero (Asymmetric Editorial Split) -->
+    <section class="page-hero page-hero--glow services-hero">
       <div class="editorial-container">
-        <span class="eyebrow">Giải pháp Tiếp thị</span>
-        <h1 class="page-hero-title split-reveal" data-hero-reveal>
-          <span class="split-line"><span class="split-line-inner">Giải pháp tích hợp</span></span>
-          <span class="split-line"><span class="split-line-inner">từ định vị thương hiệu</span></span>
-          <span class="split-line"><span class="split-line-inner">đến tăng trưởng doanh thu.</span></span>
-        </h1>
-        <p class="page-hero-desc" data-reveal>
-          Mỗi doanh nghiệp có một điểm nghẽn tăng trưởng khác nhau. Bee Agency thiết kế các gói giải pháp may đo kết nối
-          chặt chẽ giữa chiến lược dài hạn và hiệu suất chuyển đổi hàng ngày.
-        </p>
+        <div class="services-hero-grid">
+          <div class="services-hero-content">
+            <h1 class="page-hero-title split-reveal" data-hero-reveal>
+              <span class="split-line"><span class="split-line-inner">Giải pháp tích hợp</span></span>
+              <span class="split-line"><span class="split-line-inner">từ định vị đến</span></span>
+              <span class="split-line"><span class="split-line-inner"><span class="services-headline-accent">tăng trưởng
+                    doanh thu.</span></span></span>
+            </h1>
+            <p class="page-hero-desc" data-reveal>
+              Mỗi doanh nghiệp có một điểm nghẽn tăng trưởng khác nhau. Bee Agency thiết kế các gói giải pháp may đo kết
+              nối chặt chẽ giữa chiến lược dài hạn và hiệu suất chuyển đổi hàng ngày.
+            </p>
+          </div>
+
+          <div class="services-hero-media-wrap">
+            <div class="services-hero-media curtain-reveal" data-reveal>
+              <!-- [IMAGE PLACEHOLDER]: Replace with actual Bee Agency strategy session photo -->
+              <img src="https://images.unsplash.com/photo-1542744173-05336fcc7ad4?auto=format&fit=crop&w=1200&q=85"
+                alt="Đội ngũ Bee Agency hoạch định giải pháp tiếp thị tích hợp" loading="lazy">
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Split-Screen Services Accordion + Floating Hover Preview -->
-    <section class="section-pad">
+    <!-- 2. Core Services Split Accordion -->
+    <section class="section-pad services-list-section">
       <div class="editorial-container">
         <div class="services-split-grid">
           <aside class="services-sticky-aside" data-reveal>
-            <span class="eyebrow">5 Trụ cột Tăng trưởng</span>
-            <h2 class="section-title mt-3 mb-3">Năng lực cốt lõi</h2>
-            <p class="section-lead mb-4">
-              Rê chuột hoặc nhấn vào từng hạng mục để khám phá chi tiết phạm vi triển khai và sản phẩm bàn giao
-              chuẩn của chúng tôi.
-            </p>
-            <button type="button" class="btn-editorial btn-editorial--primary" data-magnetic data-bs-toggle="modal"
-              data-bs-target="#consultationModal">
-              Nhận đề xuất chi tiết →
-            </button>
+            <h2 class="eyebrow mb-0">Năng lực cốt lõi</h2>
           </aside>
 
           <div class="services-accordion" data-reveal>
             <!-- Service 01 -->
-            <div class="service-item is-open"
-              data-preview-img="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80">
-              <button type="button" class="service-trigger" aria-expanded="true">
+            <div class="service-item">
+              <button type="button" class="service-trigger" aria-expanded="false">
                 <span class="service-index">01</span>
                 <span class="service-name">Chiến lược &amp; Nhận diện Thương hiệu</span>
                 <span class="service-toggle-icon" aria-hidden="true">+</span>
@@ -118,16 +120,16 @@
               <div class="service-panel">
                 <div class="service-panel-inner">
                   <div class="service-panel-content">
-                    <p class="text-secondary mb-0">
-                      Xây dựng nền móng thương hiệu khác biệt từ nghiên cứu thị trường, chân dung khách hàng, định vị
-                      chiến lược đến hệ thống nhận diện thị giác đồng nhất trên mọi điểm chạm.
-                    </p>
-                    <div class="service-deliverables">
-                      <span class="tag-pill">Kiểm toán Thương hiệu</span>
-                      <span class="tag-pill">Định vị Thương hiệu</span>
-                      <span class="tag-pill">Hệ thống Nhận diện &amp; Logo</span>
-                      <span class="tag-pill">Thiết kế Bao bì</span>
-                      <span class="tag-pill">Bộ quy chuẩn Thương hiệu</span>
+                    <div class="service-panel-text">
+                      <p class="service-panel-desc">
+                        Xây dựng nền móng thương hiệu khác biệt từ nghiên cứu thị trường, chân dung khách hàng, định vị
+                        chiến lược đến hệ thống nhận diện thị giác đồng nhất trên mọi điểm chạm.
+                      </p>
+                    </div>
+                    <div class="service-panel-thumb">
+                      <img
+                        src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
+                        alt="Chiến lược & Nhận diện Thương hiệu" loading="lazy">
                     </div>
                   </div>
                 </div>
@@ -135,8 +137,7 @@
             </div>
 
             <!-- Service 02 -->
-            <div class="service-item"
-              data-preview-img="https://images.unsplash.com/photo-1542744173-05336fcc7ad4?auto=format&fit=crop&w=900&q=80">
+            <div class="service-item">
               <button type="button" class="service-trigger" aria-expanded="false">
                 <span class="service-index">02</span>
                 <span class="service-name">Quảng cáo Hiệu suất</span>
@@ -145,16 +146,17 @@
               <div class="service-panel">
                 <div class="service-panel-inner">
                   <div class="service-panel-content">
-                    <p class="text-secondary mb-0">
-                      Thiết lập và tối ưu phễu chuyển đổi đa kênh (Meta, Google Tìm kiếm/Mua sắm, TikTok Ads, sàn thương
-                      mại điện tử) dựa trên dữ liệu thực tế, tập trung giảm chi phí thu hút khách hàng và nâng cao tỷ
-                      suất hoàn vốn bền vững.
-                    </p>
-                    <div class="service-deliverables">
-                      <span class="tag-pill">Quảng cáo Toàn phễu</span>
-                      <span class="tag-pill">Thử nghiệm Sáng tạo A/B</span>
-                      <span class="tag-pill">Tối ưu Chuyển đổi &amp; Trang đích</span>
-                      <span class="tag-pill">Bảng dữ liệu Thời gian thực</span>
+                    <div class="service-panel-text">
+                      <p class="service-panel-desc">
+                        Thiết lập và tối ưu phễu chuyển đổi đa kênh (Meta, Google Tìm kiếm/Mua sắm, TikTok Ads, sàn
+                        thương mại điện tử) dựa trên dữ liệu thực tế, tập trung giảm chi phí thu hút khách hàng và nâng
+                        cao tỷ suất hoàn vốn bền vững.
+                      </p>
+                    </div>
+                    <div class="service-panel-thumb">
+                      <img
+                        src="https://images.unsplash.com/photo-1542744173-05336fcc7ad4?auto=format&fit=crop&w=900&q=80"
+                        alt="Quảng cáo Hiệu suất" loading="lazy">
                     </div>
                   </div>
                 </div>
@@ -162,8 +164,7 @@
             </div>
 
             <!-- Service 03 -->
-            <div class="service-item"
-              data-preview-img="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80">
+            <div class="service-item">
               <button type="button" class="service-trigger" aria-expanded="false">
                 <span class="service-index">03</span>
                 <span class="service-name">Quản trị Mạng xã hội</span>
@@ -172,15 +173,16 @@
               <div class="service-panel">
                 <div class="service-panel-inner">
                   <div class="service-panel-content">
-                    <p class="text-secondary mb-0">
-                      Quản trị hệ sinh thái kênh Facebook, Instagram, TikTok và LinkedIn theo giọng văn riêng của thương
-                      hiệu. Kết hợp chuỗi nội dung video ngắn và chiến lược hợp tác người ảnh hưởng tự nhiên.
-                    </p>
-                    <div class="service-deliverables">
-                      <span class="tag-pill">Nội dung Thường xuyên</span>
-                      <span class="tag-pill">Chuỗi Video Ngắn TikTok &amp; Reels</span>
-                      <span class="tag-pill">Xây dựng Cộng đồng</span>
-                      <span class="tag-pill">Hợp tác &amp; Lan tỏa Cộng đồng</span>
+                    <div class="service-panel-text">
+                      <p class="service-panel-desc">
+                        Quản trị hệ sinh thái kênh Facebook, Instagram, TikTok và LinkedIn theo giọng văn riêng của
+                        thương hiệu. Kết hợp chuỗi nội dung video ngắn và chiến lược hợp tác người ảnh hưởng tự nhiên.
+                      </p>
+                    </div>
+                    <div class="service-panel-thumb">
+                      <img
+                        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+                        alt="Quản trị Mạng xã hội" loading="lazy">
                     </div>
                   </div>
                 </div>
@@ -188,8 +190,7 @@
             </div>
 
             <!-- Service 04 -->
-            <div class="service-item"
-              data-preview-img="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=900&q=80">
+            <div class="service-item">
               <button type="button" class="service-trigger" aria-expanded="false">
                 <span class="service-index">04</span>
                 <span class="service-name">Sản xuất Sáng tạo</span>
@@ -198,16 +199,16 @@
               <div class="service-panel">
                 <div class="service-panel-inner">
                   <div class="service-panel-content">
-                    <p class="text-secondary mb-0">
-                      Từ ý tưởng chủ đạo đến thực thi hoàn chỉnh: sản xuất phim quảng cáo, phim thương hiệu, bộ ảnh thời
-                      trang sản phẩm,
-                      hình ảnh chủ đạo chiến dịch và nội dung video ngắn tốc độ cao.
-                    </p>
-                    <div class="service-deliverables">
-                      <span class="tag-pill">Ý tưởng Chiến dịch</span>
-                      <span class="tag-pill">Phim quảng cáo &amp; Kỹ thuật số</span>
-                      <span class="tag-pill">Chụp ảnh Xưởng chuyên nghiệp</span>
-                      <span class="tag-pill">Đồ họa Chuyển động &amp; 3D</span>
+                    <div class="service-panel-text">
+                      <p class="service-panel-desc">
+                        Từ ý tưởng chủ đạo đến thực thi hoàn chỉnh: sản xuất phim quảng cáo, phim thương hiệu, bộ ảnh
+                        thời trang sản phẩm, hình ảnh chủ đạo chiến dịch và nội dung video ngắn tốc độ cao.
+                      </p>
+                    </div>
+                    <div class="service-panel-thumb">
+                      <img
+                        src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=900&q=80"
+                        alt="Sản xuất Sáng tạo" loading="lazy">
                     </div>
                   </div>
                 </div>
@@ -215,25 +216,25 @@
             </div>
 
             <!-- Service 05 -->
-            <div class="service-item"
-              data-preview-img="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80">
+            <div class="service-item">
               <button type="button" class="service-trigger" aria-expanded="false">
                 <span class="service-index">05</span>
-                <span class="service-name">Đặt lịch Truyền thông &amp; Báo chí</span>
+                <span class="service-name">Hoạch định Truyền thông &amp; PR</span>
                 <span class="service-toggle-icon" aria-hidden="true">+</span>
               </button>
               <div class="service-panel">
                 <div class="service-panel-inner">
                   <div class="service-panel-content">
-                    <p class="text-secondary mb-0">
-                      Hoạch định và tối ưu chi phí mua quảng cáo trên hệ thống báo chí chính thống, trang tin chuyên
-                      ngành, màn hình quảng cáo ngoài trời trọng điểm và các nền tảng giải trí.
-                    </p>
-                    <div class="service-deliverables">
-                      <span class="tag-pill">Bài viết Báo chí &amp; Biên tập</span>
-                      <span class="tag-pill">Mạng lưới Biển bảng Ngoài trời</span>
-                      <span class="tag-pill">Hoạch định Truyền thông</span>
-                      <span class="tag-pill">Phòng ngừa Khủng hoảng</span>
+                    <div class="service-panel-text">
+                      <p class="service-panel-desc">
+                        Hoạch định và tối ưu chi phí mua quảng cáo trên hệ thống báo chí chính thống, trang tin chuyên
+                        ngành, màn hình quảng cáo ngoài trời trọng điểm và các nền tảng giải trí.
+                      </p>
+                    </div>
+                    <div class="service-panel-thumb">
+                      <img
+                        src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+                        alt="Hoạch định Truyền thông & PR" loading="lazy">
                     </div>
                   </div>
                 </div>
@@ -244,20 +245,21 @@
       </div>
     </section>
 
-    <!-- 4-Step Working Process (Dark Editorial Band) -->
-    <section class="section-pad surface-dark">
+    <!-- 3. 4-Step Working Process -->
+    <section class="section-pad surface-warm">
       <div class="editorial-container">
-        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-5" data-reveal>
+        <div class="process-header" data-reveal>
           <div>
-            <span class="eyebrow eyebrow--light">Quy trình làm việc</span>
+            <span class="eyebrow">Quy trình làm việc</span>
             <h2 class="section-title mt-3 mb-0">Quy trình hợp tác 4 bước tinh gọn</h2>
           </div>
-          <p class="mb-0 text-white-50">Nhanh nhạy ở tốc độ thử nghiệm, kỷ luật ở tiêu chuẩn đầu ra.</p>
         </div>
-
         <div class="process-grid">
           <article class="process-card" data-reveal>
-            <span class="process-step-num">BƯỚC 01</span>
+            <div class="process-card-top">
+              <span class="process-step-num">01</span>
+              <span class="process-step-line" aria-hidden="true"></span>
+            </div>
             <div>
               <h3 class="process-step-title">Khám phá &amp; Kiểm toán</h3>
               <p class="process-step-desc">Kiểm toán dữ liệu hiện tại, phân tích đối thủ, phỏng vấn đội ngũ nội bộ và
@@ -266,7 +268,10 @@
           </article>
 
           <article class="process-card" data-reveal data-reveal-delay="1">
-            <span class="process-step-num">BƯỚC 02</span>
+            <div class="process-card-top">
+              <span class="process-step-num">02</span>
+              <span class="process-step-line" aria-hidden="true"></span>
+            </div>
             <div>
               <h3 class="process-step-title">Hoạch định Chiến lược</h3>
               <p class="process-step-desc">Xây dựng lộ trình mục tiêu, thông điệp chủ đạo, cấu trúc kênh phân phối và
@@ -275,7 +280,10 @@
           </article>
 
           <article class="process-card" data-reveal data-reveal-delay="2">
-            <span class="process-step-num">BƯỚC 03</span>
+            <div class="process-card-top">
+              <span class="process-step-num">03</span>
+              <span class="process-step-line" aria-hidden="true"></span>
+            </div>
             <div>
               <h3 class="process-step-title">Sản xuất &amp; Thực thi</h3>
               <p class="process-step-desc">Sản xuất tài nguyên sáng tạo, thiết lập hệ thống đo lường và đồng loạt kích
@@ -284,35 +292,32 @@
           </article>
 
           <article class="process-card" data-reveal data-reveal-delay="3">
-            <span class="process-step-num">BƯỚC 04</span>
+            <div class="process-card-top">
+              <span class="process-step-num">04</span>
+              <span class="process-step-line" aria-hidden="true"></span>
+            </div>
             <div>
               <h3 class="process-step-title">Tối ưu hóa Liên tục</h3>
               <p class="process-step-desc">Theo dõi chỉ số hàng ngày, thử nghiệm thông điệp liên tục và báo cáo minh
-                bạch
-                giúp tối đa hóa lợi nhuận thực tế.</p>
+                bạch giúp tối đa hóa lợi nhuận thực tế.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Pre-footer CTA -->
+    <!-- Pre-Footer CTA -->
     <section class="prefooter-cta">
       <div class="editorial-container">
-        <div class="prefooter-card" data-reveal>
-          <div>
-            <span class="eyebrow">Đặt lịch tư vấn chiến lược</span>
-            <h2 class="prefooter-title">Đặt lịch tư vấn 45 phút cùng Trưởng nhóm Chiến lược &amp; Hiệu suất.</h2>
-          </div>
-          <div class="d-flex flex-wrap gap-3">
-            <button type="button" class="btn-editorial btn-editorial--primary" data-magnetic data-bs-toggle="modal"
-              data-bs-target="#consultationModal">
-              Đặt lịch ngay →
-            </button>
-            <a href="projects.html" class="btn-editorial btn-editorial--outline" data-magnetic>
-              Xem năng lực qua dự án
-            </a>
-          </div>
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-4" data-reveal>
+          <h2 class="footer-headline footer-headline--dark mb-0">
+            Cùng kiến tạo bước tiến mới cho <span>thương hiệu của bạn</span>.
+          </h2>
+          <button type="button" class="btn-editorial btn-editorial--primary" data-magnetic data-bs-toggle="modal"
+            data-bs-target="#consultationModal">
+            Gửi yêu cầu cho chúng tôi
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
         </div>
       </div>
     </section>
@@ -320,13 +325,6 @@
 
   <footer class="site-footer">
     <div class="editorial-container">
-      <div class="footer-top-cta d-flex flex-wrap align-items-end justify-content-between gap-4">
-        <h2 class="footer-headline mb-0">Cùng kiến tạo điều đưa <span>thương hiệu của bạn</span> bứt phá.</h2>
-        <button type="button" class="btn-editorial btn-editorial--yellow" data-magnetic data-bs-toggle="modal"
-          data-bs-target="#consultationModal">
-          Gửi yêu cầu cho chúng tôi <span class="btn-arrow" aria-hidden="true">→</span>
-        </button>
-      </div>
       <div class="row g-5">
         <div class="col-lg-4 col-md-6">
           <a href="index.html" class="brand-lockup mb-3">
@@ -334,7 +332,7 @@
                 class="brand-logo-img"></span>
             <span class="brand-wordmark footer-wordmark">Bee <span>Agency</span></span>
           </a>
-          <p class="footer-brand-desc mt-3 mb-0">Agency Sáng tạo &amp; Tiếp thị Hiệu suất đồng hành cùng doanh nghiệp
+          <p class="footer-brand-desc mt-3 mb-0">Đơn vị Tiếp thị Sáng tạo &amp; Hiệu suất đồng hành cùng doanh nghiệp
             xây dựng thương hiệu khác biệt và tăng trưởng bền vững.</p>
         </div>
         <div class="col-lg-2 col-md-6 col-6">
@@ -355,7 +353,7 @@
             <li><a href="services.html" class="footer-link">Quảng cáo Hiệu suất</a></li>
             <li><a href="services.html" class="footer-link">Quản trị Mạng xã hội</a></li>
             <li><a href="services.html" class="footer-link">Sản xuất Sáng tạo</a></li>
-            <li><a href="services.html" class="footer-link">Đặt lịch Truyền thông &amp; Báo chí</a></li>
+            <li><a href="services.html" class="footer-link">Hoạch định Truyền thông &amp; PR</a></li>
           </ul>
         </div>
         <div class="col-lg-3 col-md-6">
