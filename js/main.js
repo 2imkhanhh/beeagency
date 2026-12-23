@@ -335,8 +335,37 @@
   }
 
   /* ------------------------------------------------------------------------
-     Shared Horizontal Sliding Carousel (Related Projects / Related Articles)
+     Shared Pagination Builder & Horizontal Sliding Carousel
      ------------------------------------------------------------------------ */
+  function buildPaginationHtml(currentPage, totalPages) {
+    const arrowLeftSvg =
+      '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m0 0 4-4M3 8l4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const arrowRightSvg =
+      '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    let html = `
+      <button type="button" class="page-num-btn" data-page="${currentPage - 1}" ${
+      currentPage === 1 ? 'disabled' : ''
+    } aria-label="Trang trước">${arrowLeftSvg}</button>
+    `;
+
+    for (let i = 1; i <= totalPages; i += 1) {
+      html += `
+        <button type="button" class="page-num-btn ${
+          i === currentPage ? 'is-active' : ''
+        }" data-page="${i}">${i}</button>
+      `;
+    }
+
+    html += `
+      <button type="button" class="page-num-btn" data-page="${currentPage + 1}" ${
+      currentPage === totalPages ? 'disabled' : ''
+    } aria-label="Trang sau">${arrowRightSvg}</button>
+    `;
+
+    return html;
+  }
+
   function bindRelatedCarousel(trackEl) {
     if (!trackEl) return;
     const stage = trackEl.closest('[data-related-carousel]');
@@ -418,6 +447,46 @@
       event.preventDefault();
       navigateToProject(card.getAttribute('data-project-id'));
     });
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    const projectsPagination = document.getElementById('projectsPagination');
+    if (projectsGrid && projectsPagination) {
+      const cards = Array.from(projectsGrid.querySelectorAll('.case-card'));
+      const perPage = 4;
+      const totalPages = Math.max(1, Math.ceil(cards.length / perPage));
+      let currentPage = 1;
+
+      const renderProjectsPage = (animateIn = false) => {
+        const start = (currentPage - 1) * perPage;
+        const end = start + perPage;
+
+        cards.forEach((card, idx) => {
+          const visible = idx >= start && idx < end;
+          card.classList.toggle('is-hidden-paged', !visible);
+          card.classList.remove('is-paged-in');
+
+          if (visible && animateIn) {
+            card.style.setProperty('--card-i', String(idx - start));
+            card.classList.add('is-revealed', 'is-paged-in');
+            const curtain = card.querySelector('.curtain-reveal');
+            if (curtain) curtain.classList.add('is-revealed');
+          }
+        });
+
+        projectsPagination.innerHTML = buildPaginationHtml(currentPage, totalPages);
+      };
+
+      projectsPagination.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-page]');
+        if (!btn || btn.disabled) return;
+        currentPage = parseInt(btn.getAttribute('data-page'), 10);
+        renderProjectsPage(true);
+        const section = document.getElementById('projectsSection') || projectsGrid;
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      renderProjectsPage(false);
+    }
 
     const detailRoot = document.getElementById('projectDetailPage');
     if (!detailRoot) return;
@@ -599,9 +668,7 @@
         if (el) el.textContent = val;
       };
 
-      setTxt('[data-ad-tag]', article.tag);
       setTxt('[data-ad-date]', article.date);
-      setTxt('[data-ad-readtime]', article.readTime);
       setTxt('[data-ad-title]', article.title);
       setTxt('[data-ad-excerpt]', article.excerpt);
 
@@ -673,32 +740,7 @@
         )
         .join('');
 
-      const arrowLeftSvg =
-        '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m0 0 4-4M3 8l4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      const arrowRightSvg =
-        '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-      let paginationHtml = `
-        <button type="button" class="page-num-btn" data-page="${currentPage - 1}" ${
-        currentPage === 1 ? 'disabled' : ''
-      } aria-label="Trang trước">${arrowLeftSvg}</button>
-      `;
-
-      for (let i = 1; i <= totalPages; i += 1) {
-        paginationHtml += `
-          <button type="button" class="page-num-btn ${
-            i === currentPage ? 'is-active' : ''
-          }" data-page="${i}">${i}</button>
-        `;
-      }
-
-      paginationHtml += `
-        <button type="button" class="page-num-btn" data-page="${currentPage + 1}" ${
-        currentPage === totalPages ? 'disabled' : ''
-      } aria-label="Trang sau">${arrowRightSvg}</button>
-      `;
-
-      pagination.innerHTML = paginationHtml;
+      pagination.innerHTML = buildPaginationHtml(currentPage, totalPages);
     };
 
     if (filterBar) {

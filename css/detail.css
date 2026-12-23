@@ -8,41 +8,19 @@
   padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
 }
 
-.detail-back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--color-text-secondary);
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
-  transition: color var(--duration-fast) var(--ease-editorial);
-}
-
-.detail-back-link svg {
-  display: block;
-  width: 16px;
-  height: 16px;
-  transition: transform var(--duration-fast) var(--ease-editorial);
-}
-
-@media (hover: hover) {
-  .detail-back-link:hover {
-    color: var(--color-ink);
-  }
-
-  .detail-back-link:hover svg {
-    transform: translateX(-4px);
-  }
-}
-
-.detail-meta-row {
+.detail-title-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.15rem;
+  align-items: last baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
   margin-bottom: 1.25rem;
+}
+
+.detail-title-row .detail-title {
+  flex: 1 1 280px;
+  min-width: 0;
+  margin-bottom: 0;
 }
 
 .detail-meta-text {
@@ -50,6 +28,11 @@
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-text-muted);
+}
+
+.detail-article-date {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .detail-title {
@@ -86,6 +69,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  scale: 1.05;
+  transition: scale 0.9s var(--ease-editorial);
+}
+
+.detail-hero-media-wrap.is-revealed .detail-hero-media img {
+  scale: 1.02;
 }
 
 /* Project Detail: 3-Step Narrative */
@@ -146,8 +135,8 @@
 
 /* Article Detail: Editorial Prose */
 .article-prose-section {
-  padding-top: clamp(2.5rem, 5vw, 4rem);
-  padding-bottom: clamp(3.5rem, 6.5vw, 6rem);
+  padding-top: clamp(1.25rem, 2.5vw, 2.25rem);
+  padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
 }
 
 .article-prose-wrap {
@@ -175,32 +164,6 @@
 
 .article-prose p:last-child {
   margin-bottom: 0;
-}
-
-.article-byline-box {
-  margin-top: clamp(2.5rem, 5vw, 3.75rem);
-  padding: 1.5rem 1.75rem;
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface-warm);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.article-byline-label {
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--color-ink);
-  margin: 0;
-}
-
-.article-byline-sub {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  margin: 0.2rem 0 0;
 }
 
 /* Related Section */

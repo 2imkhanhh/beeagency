@@ -132,14 +132,6 @@ body.reduced-motion .careers-headline-accent {
   margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
 }
 
-@media (hover: hover) {
-  .page-careers .filter-btn:hover:not(.is-active) {
-    background-color: var(--color-ink);
-    border-color: var(--color-ink);
-    color: var(--color-surface);
-  }
-}
-
 .jobs-list {
   display: flex;
   flex-direction: column;

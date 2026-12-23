@@ -155,6 +155,7 @@ body.reduced-motion .news-headline-accent {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(2rem, 3.5vw, 3rem) clamp(1.25rem, 2.5vw, 2rem);
+  scroll-margin-top: calc(var(--header-height-scrolled) + 1.5rem);
 }
 
 .article-card {
@@ -219,60 +220,6 @@ body.reduced-motion .news-headline-accent {
 
   .article-card:hover .article-card-title {
     color: var(--color-text-secondary);
-  }
-}
-
-/* 4. Editorial Pagination */
-.editorial-pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: clamp(3rem, 6vw, 4.5rem);
-}
-
-.page-num-btn {
-  min-width: 44px;
-  height: 44px;
-  padding: 0 0.85rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-border-strong);
-  background-color: var(--color-surface);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-ink);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-editorial),
-    border-color var(--duration-fast) var(--ease-editorial),
-    color var(--duration-fast) var(--ease-editorial);
-}
-
-.page-num-btn svg {
-  display: block;
-  width: 16px;
-  height: 16px;
-}
-
-.page-num-btn.is-active {
-  background-color: var(--color-ink);
-  border-color: var(--color-ink);
-  color: var(--color-surface);
-}
-
-.page-num-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-@media (hover: hover) {
-  .page-num-btn:hover:not(.is-active):not(:disabled) {
-    background-color: var(--color-brand-yellow);
-    border-color: var(--color-brand-yellow);
   }
 }
 
