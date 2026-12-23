@@ -531,10 +531,6 @@
             </div>
             <h3 class="article-card-title">${item.title}</h3>
             <p class="article-card-excerpt">${item.excerpt}</p>
-            <span class="article-read-more">
-              Đọc bài viết
-              <span aria-hidden="true">→</span>
-            </span>
           </article>
         `
         )
