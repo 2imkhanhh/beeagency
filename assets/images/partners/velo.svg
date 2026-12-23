@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 44" fill="none">
+  <path d="M4 12L16 32L28 12" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="16" cy="14" r="3" fill="#F4C414"/>
+  <text x="36" y="28" fill="#0A0A0A" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="0.1em">VELO</text>
+</svg>

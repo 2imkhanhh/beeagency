@@ -1,9 +1,52 @@
+/* About Split Editorial Hero */
+.about-hero {
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.about-hero-content .page-hero-title {
+  font-size: clamp(2.25rem, 4.2vw, 4.2rem);
+}
+
+.about-hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.about-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.about-fact-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.about-fact-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
 .about-story-media {
   border-radius: var(--radius-lg);
   overflow: hidden;
-  aspect-ratio: 21 / 9;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  aspect-ratio: 10 / 11;
   background-color: var(--color-surface-tint);
+  box-shadow: 0 20px 48px rgba(10, 10, 10, 0.08);
 }
 
 .about-story-media img {
@@ -21,15 +64,15 @@
 
 .value-card {
   background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: clamp(1.75rem, 3vw, 2.5rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 2.25rem;
+  box-shadow: 0 4px 20px rgba(10, 10, 10, 0.035);
   transition:
-    border-color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial),
     transform var(--duration-fast) var(--ease-editorial);
 }
 
@@ -60,7 +103,7 @@
 
 @media (hover: hover) {
   .value-card:hover {
-    border-color: var(--color-ink);
+    box-shadow: 0 14px 34px rgba(10, 10, 10, 0.08);
     transform: translateY(-4px);
   }
 }
@@ -111,21 +154,37 @@
   margin-bottom: 0;
 }
 
-/* Client Partner Marquee & Logo Wall */
-.partner-pill {
+/* Client Partner Marquee */
+.partner-logo-item {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 1.1rem 2.25rem;
+  padding: 1rem 2rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--color-border-strong);
   background-color: var(--color-surface);
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--color-ink);
-  white-space: nowrap;
+  box-shadow: 0 2px 14px rgba(10, 10, 10, 0.03);
+  transition:
+    transform var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial);
+}
+
+.partner-logo-img {
+  height: clamp(28px, 2.5vw, 36px);
+  width: auto;
+  object-fit: contain;
+  opacity: 0.85;
+  transition: opacity var(--duration-fast) var(--ease-editorial);
+}
+
+@media (hover: hover) {
+  .partner-logo-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(10, 10, 10, 0.07);
+  }
+
+  .partner-logo-item:hover .partner-logo-img {
+    opacity: 1;
+  }
 }
 
 .partner-logo-grid {
@@ -169,8 +228,13 @@
 
 /* Responsive Breakpoints */
 @media (min-width: 768px) and (max-width: 1024px) {
+  .about-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
   .about-story-media {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
   }
 
   .values-grid {
@@ -187,6 +251,11 @@
 }
 
 @media (max-width: 767px) {
+  .about-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
   .about-story-media {
     aspect-ratio: 4 / 3;
   }

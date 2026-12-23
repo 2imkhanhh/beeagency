@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 44" fill="none">
+  <polygon points="16,8 28,22 16,36 4,22" stroke="#0A0A0A" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="16" cy="22" r="3.5" fill="#0A0A0A"/>
+  <text x="36" y="28" fill="#0A0A0A" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="0.1em">VERITAS</text>
+</svg>
