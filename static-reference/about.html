@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Về chúng tôi — Bee Agency</title>
+  <meta name="description"
+    content="Câu chuyện thương hiệu, triết lý làm nghề, đội ngũ lãnh đạo và đối tác đồng hành cùng Bee Agency.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/about.css">
+</head>
+
+<body class="page-about">
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header">
+    <div class="editorial-container header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Trang chủ Bee Agency">
+        <span class="brand-logo-frame">
+          <img src="assets/images/logo.jpg" alt="Logo Bee Agency" class="brand-logo-img">
+        </span>
+        <span class="brand-wordmark">Bee <span>Agency</span></span>
+      </a>
+
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link-editorial">Trang chủ</a></li>
+          <li><a href="about.html" class="nav-link-editorial active" aria-current="page">Về chúng tôi</a></li>
+          <li><a href="projects.html" class="nav-link-editorial">Dự án</a></li>
+          <li><a href="services.html" class="nav-link-editorial">Dịch vụ</a></li>
+          <li><a href="news.html" class="nav-link-editorial">Tin tức</a></li>
+          <li><a href="careers.html" class="nav-link-editorial">Tuyển dụng</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-editorial btn-editorial--primary btn-editorial--sm header-cta-desktop"
+          data-magnetic data-bs-toggle="modal" data-bs-target="#consultationModal">
+          Bắt đầu dự án
+          <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <button type="button" class="mobile-menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" aria-hidden="true">
+    <ul class="mobile-drawer-nav">
+      <li><a href="index.html" class="mobile-drawer-link">Trang chủ</a></li>
+      <li><a href="about.html" class="mobile-drawer-link active">Về chúng tôi</a></li>
+      <li><a href="projects.html" class="mobile-drawer-link">Dự án</a></li>
+      <li><a href="services.html" class="mobile-drawer-link">Dịch vụ</a></li>
+      <li><a href="news.html" class="mobile-drawer-link">Tin tức</a></li>
+      <li><a href="careers.html" class="mobile-drawer-link">Tuyển dụng</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <button type="button" class="btn-editorial btn-editorial--yellow w-100" data-bs-toggle="modal"
+        data-bs-target="#consultationModal">
+        Đặt lịch tư vấn chiến dịch <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <a href="https://www.facebook.com/share/1AdWHopJxa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+        class="footer-social-btn justify-content-center">
+        Fanpage Facebook Bee Agency <span class="icon-arrow-ext" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5m0 0H5.5m6 0v6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. Brand Story Hero (Asymmetric Editorial Split) -->
+    <section class="page-hero page-hero--glow about-hero">
+      <div class="editorial-container">
+        <div class="about-hero-grid">
+          <div class="about-hero-content">
+            <h1 class="page-hero-title split-reveal" data-hero-reveal>
+              <span class="split-line"><span class="split-line-inner">Tư duy tổ ong:</span></span>
+              <span class="split-line"><span class="split-line-inner">Kỷ luật, linh hoạt</span></span>
+              <span class="split-line"><span class="split-line-inner">và giàu tính kết nối.</span></span>
+            </h1>
+            <p class="page-hero-desc" data-reveal>
+              Ra đời từ niềm tin rằng sự sáng tạo xuất sắc chỉ thực sự có giá trị khi tạo ra tăng trưởng đo đếm được,
+              Bee Agency quy tụ những chiến lược gia, giám đốc sáng tạo và chuyên gia dữ liệu cùng chung khát vọng
+              nâng chuẩn ngành Tiếp thị Việt.
+            </p>
+          </div>
+
+          <div class="about-hero-media-wrap">
+            <div class="about-story-media curtain-reveal parallax-frame" data-reveal>
+              <!-- [IMAGE PLACEHOLDER]: Replace with actual Bee Agency team workspace shot -->
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85"
+                alt="Đội ngũ Bee Agency thảo luận chiến lược tại studio" data-parallax loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Manifesto Scrub & Core Values (01, 02, 03) -->
+    <section class="section-pad surface-warm border-bottom-subtle">
+      <div class="editorial-container">
+        <div class="row g-5 mb-5">
+          <div class="col-lg-4">
+            <span class="eyebrow">Triết lý vận hành</span>
+          </div>
+          <div class="col-lg-8">
+            <p class="manifesto-scrub">
+              Chúng tôi coi mỗi thương hiệu là một hệ sinh thái sống. Khi <mark class="manifesto-highlight">thấu hiểu
+                văn
+                hóa</mark> gặp gỡ <mark class="manifesto-highlight">thẩm mỹ tinh gọn</mark> và hệ thống <mark
+                class="manifesto-highlight">phân phối chính xác</mark>, tăng trưởng là kết quả tất yếu.
+            </p>
+          </div>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card" data-reveal>
+            <span class="value-number">01</span>
+            <div>
+              <h2 class="value-title">Tầm nhìn &amp; Sứ mệnh</h2>
+              <p class="value-desc">
+                Trở thành đối tác tăng trưởng chiến lược đáng tin cậy nhất cho các thương hiệu tham vọng tại Việt Nam và
+                Đông Nam Á, nơi sáng tạo và hiệu suất luôn song hành.
+              </p>
+            </div>
+          </article>
+
+          <article class="value-card" data-reveal data-reveal-delay="1">
+            <span class="value-number">02</span>
+            <div>
+              <h2 class="value-title">Thẩm mỹ có chủ đích</h2>
+              <p class="value-desc">
+                Mỗi đường nét thiết kế, câu chữ hay khung hình đều phục vụ một mục tiêu nhận thức rõ ràng: giúp thương
+                hiệu nổi bật giữa nhiễu loạn thông tin.
+              </p>
+            </div>
+          </article>
+
+          <article class="value-card" data-reveal data-reveal-delay="2">
+            <span class="value-number">03</span>
+            <div>
+              <h2 class="value-title">Minh bạch dữ liệu</h2>
+              <p class="value-desc">
+                Mọi chiến dịch đều vận hành trên bảng điều khiển số liệu thực tế. Chúng tôi chịu trách nhiệm đến cùng
+                với từng đồng ngân sách khách hàng tin tưởng giao phó.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Leadership Team -->
+    <section class="section-pad">
+      <div class="editorial-container">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-5" data-reveal>
+          <div>
+            <span class="eyebrow">Ban điều hành</span>
+          </div>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card" data-reveal>
+            <div class="team-photo-wrap curtain-reveal">
+              <!-- [IMAGE PLACEHOLDER]: Replace with actual Managing Director portrait -->
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85"
+                alt="Minh Thư Nguyễn - Giám đốc Điều hành" loading="lazy">
+            </div>
+            <h3 class="team-name">Minh Thư Nguyễn</h3>
+            <p class="team-role">Giám đốc Điều hành &amp; Nhà sáng lập</p>
+            <p class="team-bio">11 năm kinh nghiệm hoạch định chiến lược tăng trưởng cho các tập đoàn hàng tiêu dùng và
+              thương
+              hiệu bán lẻ trực tiếp.</p>
+          </article>
+
+          <article class="team-card" data-reveal data-reveal-delay="1">
+            <div class="team-photo-wrap curtain-reveal">
+              <!-- [IMAGE PLACEHOLDER]: Replace with actual Executive Creative Director portrait -->
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=85"
+                alt="Hoàng Nam Trần - Giám đốc Sáng tạo" loading="lazy">
+            </div>
+            <h3 class="team-name">Hoàng Nam Trần</h3>
+            <p class="team-role">Giám đốc Sáng tạo Điều hành</p>
+            <p class="team-bio">Chủ nhân nhiều giải thưởng thiết kế và chiến dịch tích hợp, dẫn dắt ngôn ngữ thị giác
+              tối
+              giản của Bee Agency.</p>
+          </article>
+
+          <article class="team-card" data-reveal data-reveal-delay="2">
+            <div class="team-photo-wrap curtain-reveal">
+              <!-- [IMAGE PLACEHOLDER]: Replace with actual Head of Performance portrait -->
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=85"
+                alt="Khánh Linh Phạm - Trưởng bộ phận Hiệu suất" loading="lazy">
+            </div>
+            <h3 class="team-name">Khánh Linh Phạm</h3>
+            <p class="team-role">Trưởng bộ phận Hiệu suất &amp; Truyền thông</p>
+            <p class="team-bio">Chuyên gia tối ưu phễu chuyển đổi và phân bổ ngân sách đa kênh với hơn 120 tỷ đồng đã
+              vận hành.</p>
+          </article>
+
+          <article class="team-card" data-reveal data-reveal-delay="3">
+            <div class="team-photo-wrap curtain-reveal">
+              <!-- [IMAGE PLACEHOLDER]: Replace with actual Production Lead portrait -->
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=85"
+                alt="Đức Anh Lê - Trưởng bộ phận Sản xuất" loading="lazy">
+            </div>
+            <h3 class="team-name">Đức Anh Lê</h3>
+            <p class="team-role">Trưởng bộ phận Sản xuất Sáng tạo</p>
+            <p class="team-bio">Đạo diễn hình ảnh đứng sau các phim thương hiệu, bộ ảnh thời trang và phòng lab sản xuất
+              nội dung tốc độ
+              cao.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Client Partners Kinetic Marquee -->
+    <section class="section-pad surface-warm border-top-subtle">
+      <div class="editorial-container mb-5">
+        <div data-reveal>
+          <span class="eyebrow">Đối tác tin cậy</span>
+          <h2 class="section-title mt-3 mb-2">Đối tác &amp; Thương hiệu đồng hành</h2>
+        </div>
+      </div>
+
+      <div class="kinetic-marquee">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <!-- [LOGO PLACEHOLDER]: Thay bằng ảnh logo thương hiệu đối tác -->
+            <span class="partner-logo-item"><img src="assets/images/partners/solara.svg" alt="Logo Solara Botanics" class="partner-logo-img" loading="lazy"></span>
+            <span class="partner-logo-item"><img src="assets/images/partners/kinetix.svg" alt="Logo Kinetix Pay" class="partner-logo-img" loading="lazy"></span>
+            <span class="partner-logo-item"><img src="assets/images/partners/aura.svg" alt="Logo Aura Roastery" class="partner-logo-img" loading="lazy"></span>
+            <span class="partner-logo-item"><img src="assets/images/partners/velo.svg" alt="Logo Velo Mobility" class="partner-logo-img" loading="lazy"></span>
+            <span class="partner-logo-item"><img src="assets/images/partners/moda.svg" alt="Logo Moda Living" class="partner-logo-img" loading="lazy"></span>
+            <span class="partner-logo-item"><img src="assets/images/partners/pulse.svg" alt="Logo Pulse Workspace" class="partner-logo-img" loading="lazy"></span>
+            <span class="partner-logo-item"><img src="assets/images/partners/veritas.svg" alt="Logo Veritas Audio" class="partner-logo-img" loading="lazy"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-Footer CTA -->
+    <section class="prefooter-cta">
+      <div class="editorial-container">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-4" data-reveal>
+          <h2 class="footer-headline footer-headline--dark mb-0">
+            Cùng kiến tạo bước tiến mới cho <span>thương hiệu của bạn</span>.
+          </h2>
+          <button type="button" class="btn-editorial btn-editorial--primary" data-magnetic data-bs-toggle="modal"
+            data-bs-target="#consultationModal">
+            Gửi yêu cầu cho chúng tôi
+            <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Dark Footer -->
+  <footer class="site-footer">
+    <div class="editorial-container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="brand-lockup mb-3">
+            <span class="brand-logo-frame"><img src="assets/images/logo.jpg" alt="Logo Bee Agency"
+                class="brand-logo-img"></span>
+            <span class="brand-wordmark footer-wordmark">Bee <span>Agency</span></span>
+          </a>
+          <p class="footer-brand-desc mt-3 mb-0">Đơn vị Tiếp thị Sáng tạo &amp; Hiệu suất đồng hành cùng doanh nghiệp
+            xây dựng thương hiệu khác biệt và tăng trưởng bền vững.</p>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h3 class="footer-heading">Điều hướng</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Trang chủ</a></li>
+            <li><a href="about.html" class="footer-link">Về chúng tôi</a></li>
+            <li><a href="projects.html" class="footer-link">Dự án</a></li>
+            <li><a href="services.html" class="footer-link">Dịch vụ</a></li>
+            <li><a href="news.html" class="footer-link">Tin tức</a></li>
+            <li><a href="careers.html" class="footer-link">Tuyển dụng</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h3 class="footer-heading">Dịch vụ</h3>
+          <ul class="footer-links">
+            <li><a href="services.html" class="footer-link">Chiến lược &amp; Nhận diện Thương hiệu</a></li>
+            <li><a href="services.html" class="footer-link">Quảng cáo Hiệu suất</a></li>
+            <li><a href="services.html" class="footer-link">Quản trị Mạng xã hội</a></li>
+            <li><a href="services.html" class="footer-link">Sản xuất Sáng tạo</a></li>
+            <li><a href="services.html" class="footer-link">Hoạch định Truyền thông &amp; PR</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h3 class="footer-heading">Liên hệ</h3>
+          <ul class="footer-links">
+            <li><span class="footer-link">TP. Hồ Chí Minh, Việt Nam</span></li>
+            <li><a href="mailto:hello@beeagency.vn" class="footer-link">hello@beeagency.vn</a></li>
+            <li><a href="tel:+84901234567" class="footer-link">+84 901 234 567</a></li>
+            <li><a href="https://www.facebook.com/share/1AdWHopJxa/?mibextid=wwXIfr" target="_blank"
+                rel="noopener noreferrer" class="footer-link">facebook.com/beeagency <span class="icon-arrow-ext" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5m0 0H5.5m6 0v6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Bee Agency.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Consultation Modal -->
+  <div class="modal fade editorial-modal" id="consultationModal" tabindex="-1" aria-labelledby="consultationModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="h4 fw-bold mb-0" id="consultationModalLabel">Đặt lịch tư vấn chiến dịch cùng Bee Agency</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <form id="consultationForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="consultName">Họ và tên *</label>
+                <input type="text" class="form-control" id="consultName" placeholder="Nguyễn Minh Anh" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="consultCompany">Thương hiệu / Công ty *</label>
+                <input type="text" class="form-control" id="consultCompany" placeholder="Tên doanh nghiệp" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="consultEmail">Email công việc *</label>
+                <input type="email" class="form-control" id="consultEmail" placeholder="name@company.vn" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="consultService">Hạng mục quan tâm</label>
+                <select class="form-select" id="consultService">
+                  <option value="Branding">Chiến lược &amp; Nhận diện Thương hiệu</option>
+                  <option value="Performance">Quảng cáo Hiệu suất</option>
+                  <option value="Social">Mạng xã hội &amp; Nội dung</option>
+                  <option value="Production">Sản xuất Sáng tạo</option>
+                  <option value="IMC">Chiến dịch truyền thông tích hợp (IMC)</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold" for="consultBrief">Mục tiêu chiến dịch của bạn *</label>
+                <textarea class="form-control" id="consultBrief" rows="3"
+                  placeholder="Chia sẻ ngắn gọn về sản phẩm, ngân sách dự kiến và thời gian triển khai..."
+                  required></textarea>
+              </div>
+              <div class="col-12">
+                <div id="consultationFeedback" class="form-feedback">
+                  Cảm ơn bạn đã gửi thông tin! Giám đốc Chiến lược của Bee Agency sẽ liên hệ phản hồi trong vòng
+                  24 giờ làm việc.
+                </div>
+              </div>
+              <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                <button type="button" class="btn-editorial btn-editorial--outline btn-editorial--sm"
+                  data-bs-dismiss="modal">Đóng</button>
+                <button type="submit" class="btn-editorial btn-editorial--primary btn-editorial--sm" data-magnetic>Gửi
+                  yêu cầu tư vấn <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
