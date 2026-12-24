@@ -1,24 +1,44 @@
+@php
+  $mobileCta = $siteSettings['mobile_cta_text'] ?? 'Đặt lịch tư vấn chiến dịch';
+  $fbLabel = $siteSettings['mobile_facebook_label'] ?? 'Fanpage Facebook Bee Agency';
+  $fbUrl = $siteSettings['facebook_url'] ?? 'https://www.facebook.com/share/1AdWHopJxa/?mibextid=wwXIfr';
+  $navItems = $siteSettings['nav_items'] ?? [
+    ['label' => 'Trang chủ', 'route' => 'home', 'url' => '/', 'visible' => true],
+    ['label' => 'Về chúng tôi', 'route' => 'about', 'url' => '/ve-chung-toi', 'visible' => true],
+    ['label' => 'Dự án', 'route' => 'projects', 'url' => '/du-an', 'visible' => true],
+    ['label' => 'Dịch vụ', 'route' => 'services', 'url' => '/dich-vu', 'visible' => true],
+    ['label' => 'Tin tức', 'route' => 'news', 'url' => '/tin-tuc', 'visible' => true],
+    ['label' => 'Tuyển dụng', 'route' => 'careers', 'url' => '/tuyen-dung', 'visible' => true],
+  ];
+@endphp
 <div class="mobile-drawer" aria-hidden="true">
   <ul class="mobile-drawer-nav">
-    <li><a href="{{ route('home') }}" class="mobile-drawer-link {{ request()->routeIs('home') ? 'active' : '' }}">Trang chủ</a></li>
-    <li><a href="{{ route('about') }}" class="mobile-drawer-link {{ request()->routeIs('about') ? 'active' : '' }}">Về chúng tôi</a></li>
-    <li><a href="{{ route('projects') }}" class="mobile-drawer-link {{ request()->routeIs('projects*') ? 'active' : '' }}">Dự án</a></li>
-    <li><a href="{{ route('services') }}" class="mobile-drawer-link {{ request()->routeIs('services') ? 'active' : '' }}">Dịch vụ</a></li>
-    <li><a href="{{ route('news') }}" class="mobile-drawer-link {{ request()->routeIs('news*') ? 'active' : '' }}">Tin tức</a></li>
-    <li><a href="{{ route('careers') }}" class="mobile-drawer-link {{ request()->routeIs('careers') ? 'active' : '' }}">Tuyển dụng</a></li>
+    @foreach($navItems as $item)
+      @continue(!($item['visible'] ?? true))
+      @php
+        $href = !empty($item['route']) && Route::has($item['route']) ? route($item['route']) : ($item['url'] ?? '/');
+        $isActive = !empty($item['route'])
+          ? request()->routeIs($item['route'] . ($item['route'] === 'projects' || $item['route'] === 'news' ? '*' : ''))
+          : request()->is(ltrim((string) ($item['url'] ?? ''), '/'));
+      @endphp
+      <li>
+        <a href="{{ $href }}" class="mobile-drawer-link {{ $isActive ? 'active' : '' }}">{{ $item['label'] }}</a>
+      </li>
+    @endforeach
   </ul>
 
   <div class="mobile-drawer-footer">
     <button type="button" class="btn-editorial btn-editorial--yellow w-100" data-bs-toggle="modal"
       data-bs-target="#consultationModal">
-      Đặt lịch tư vấn chiến dịch
+      {{ $mobileCta }}
       <span class="btn-arrow" aria-hidden="true">@include('partials.icon-arrow-right')</span>
     </button>
-    <a href="https://www.facebook.com/share/1AdWHopJxa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
-      class="footer-social-btn justify-content-center">
-      Fanpage Facebook Bee Agency
-      <span class="icon-arrow-ext" aria-hidden="true">@include('partials.icon-arrow-ext')</span>
-    </a>
+    @if($fbUrl)
+      <a href="{{ $fbUrl }}" target="_blank" rel="noopener noreferrer"
+        class="footer-social-btn justify-content-center">
+        {{ $fbLabel }}
+        <span class="icon-arrow-ext" aria-hidden="true">@include('partials.icon-arrow-ext')</span>
+      </a>
+    @endif
   </div>
 </div>
-

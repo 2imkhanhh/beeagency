@@ -1,12 +1,19 @@
+@php
+  use App\Services\SiteContentService;
+  $brandMain = $siteSettings['brand_main'] ?? 'Bee';
+  $brandAccent = $siteSettings['brand_accent'] ?? 'Agency';
+  $defaultMeta = $siteSettings['default_meta_description'] ?? 'Bee Agency kiến tạo chiến lược thương hiệu, sáng tạo đa nền tảng và tăng trưởng hiệu suất thực chiến cho doanh nghiệp hiện đại.';
+@endphp
 <!DOCTYPE html>
 <html lang="vi">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@yield('title', 'Bee Agency')</title>
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>@yield('title', trim($brandMain . ' ' . $brandAccent))</title>
   <meta name="description"
-    content="@yield('meta_description', 'Bee Agency kiến tạo chiến lược thương hiệu, sáng tạo đa nền tảng và tăng trưởng hiệu suất thực chiến cho doanh nghiệp hiện đại.')">
+    content="@yield('meta_description', $defaultMeta)">
 
   <!-- Google Fonts (Vietnamese Support) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,4 +64,3 @@
 </body>
 
 </html>
-

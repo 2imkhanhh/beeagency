@@ -1,51 +1,50 @@
+@php
+  use App\Services\SiteContentService;
+  $brandMain = $siteSettings['brand_main'] ?? 'Bee';
+  $brandAccent = $siteSettings['brand_accent'] ?? 'Agency';
+  $logoUrl = SiteContentService::resolveImageUrl($siteSettings['site_logo'] ?? '/assets/images/logo.jpg');
+  $headerCta = $siteSettings['header_cta_text'] ?? 'Bắt đầu dự án';
+  $navItems = $siteSettings['nav_items'] ?? [
+    ['label' => 'Trang chủ', 'route' => 'home', 'url' => '/', 'visible' => true],
+    ['label' => 'Về chúng tôi', 'route' => 'about', 'url' => '/ve-chung-toi', 'visible' => true],
+    ['label' => 'Dự án', 'route' => 'projects', 'url' => '/du-an', 'visible' => true],
+    ['label' => 'Dịch vụ', 'route' => 'services', 'url' => '/dich-vu', 'visible' => true],
+    ['label' => 'Tin tức', 'route' => 'news', 'url' => '/tin-tuc', 'visible' => true],
+    ['label' => 'Tuyển dụng', 'route' => 'careers', 'url' => '/tuyen-dung', 'visible' => true],
+  ];
+@endphp
 <header class="site-header">
   <div class="editorial-container header-inner">
-    <a href="{{ route('home') }}" class="brand-lockup" aria-label="Trang chủ Bee Agency">
+    <a href="{{ route('home') }}" class="brand-lockup" aria-label="Trang chủ {{ $brandMain }} {{ $brandAccent }}">
       <span class="brand-logo-frame">
-        <img src="{{ asset('assets/images/logo.jpg') }}" alt="Logo Bee Agency" class="brand-logo-img">
+        <img src="{{ $logoUrl }}" alt="Logo {{ $brandMain }} {{ $brandAccent }}" class="brand-logo-img">
       </span>
-      <span class="brand-wordmark">Bee <span>Agency</span></span>
+      <span class="brand-wordmark">{{ $brandMain }} <span>{{ $brandAccent }}</span></span>
     </a>
 
     <nav aria-label="Điều hướng chính">
       <ul class="nav-menu">
-        <li>
-          <a href="{{ route('home') }}"
-            class="nav-link-editorial {{ request()->routeIs('home') ? 'active' : '' }}"
-            @if(request()->routeIs('home')) aria-current="page" @endif>Trang chủ</a>
-        </li>
-        <li>
-          <a href="{{ route('about') }}"
-            class="nav-link-editorial {{ request()->routeIs('about') ? 'active' : '' }}"
-            @if(request()->routeIs('about')) aria-current="page" @endif>Về chúng tôi</a>
-        </li>
-        <li>
-          <a href="{{ route('projects') }}"
-            class="nav-link-editorial {{ request()->routeIs('projects*') ? 'active' : '' }}"
-            @if(request()->routeIs('projects*')) aria-current="page" @endif>Dự án</a>
-        </li>
-        <li>
-          <a href="{{ route('services') }}"
-            class="nav-link-editorial {{ request()->routeIs('services') ? 'active' : '' }}"
-            @if(request()->routeIs('services')) aria-current="page" @endif>Dịch vụ</a>
-        </li>
-        <li>
-          <a href="{{ route('news') }}"
-            class="nav-link-editorial {{ request()->routeIs('news*') ? 'active' : '' }}"
-            @if(request()->routeIs('news*')) aria-current="page" @endif>Tin tức</a>
-        </li>
-        <li>
-          <a href="{{ route('careers') }}"
-            class="nav-link-editorial {{ request()->routeIs('careers') ? 'active' : '' }}"
-            @if(request()->routeIs('careers')) aria-current="page" @endif>Tuyển dụng</a>
-        </li>
+        @foreach($navItems as $item)
+          @continue(!($item['visible'] ?? true))
+          @php
+            $href = !empty($item['route']) && Route::has($item['route']) ? route($item['route']) : ($item['url'] ?? '/');
+            $isActive = !empty($item['route'])
+              ? request()->routeIs($item['route'] . ($item['route'] === 'projects' || $item['route'] === 'news' ? '*' : ''))
+              : request()->is(ltrim((string) ($item['url'] ?? ''), '/'));
+          @endphp
+          <li>
+            <a href="{{ $href }}"
+              class="nav-link-editorial {{ $isActive ? 'active' : '' }}"
+              @if($isActive) aria-current="page" @endif>{{ $item['label'] }}</a>
+          </li>
+        @endforeach
       </ul>
     </nav>
 
     <div class="header-actions">
       <button type="button" class="btn-editorial btn-editorial--primary btn-editorial--sm header-cta-desktop"
         data-magnetic data-bs-toggle="modal" data-bs-target="#consultationModal">
-        Bắt đầu dự án
+        {{ $headerCta }}
         <span class="btn-arrow" aria-hidden="true">@include('partials.icon-arrow-right')</span>
       </button>
       <button type="button" class="mobile-menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false">
@@ -55,4 +54,3 @@
     </div>
   </div>
 </header>
-

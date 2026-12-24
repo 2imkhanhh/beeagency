@@ -1,12 +1,16 @@
+@php
+  use App\Services\SiteContentService;
+  $sec = $page?->sections ?? [];
+@endphp
 @extends('layouts.app')
 
-@section('title', 'Chi tiết dự án — Bee Agency')
-@section('meta_description', 'Hồ sơ chi tiết chiến dịch tăng trưởng thương hiệu và hiệu suất thực chiến bởi Bee Agency.')
+@section('title', $project->seo_title ?: "{$project->title} — {$project->client} | Bee Agency")
+@section('meta_description', $project->seo_description ?: $project->summary)
 @section('body_class', 'page-project-detail')
 @section('body_id', 'projectDetailPage')
 
 @push('body_attrs')
-  data-project-id="{{ $projectSlug }}"
+  data-project-id="{{ $project->slug }}"
 @endpush
 
 @push('styles')
@@ -18,11 +22,11 @@
   <!-- 1. Project Detail Hero -->
   <section class="page-hero detail-hero">
     <div class="editorial-container">
-      <h1 class="detail-title" data-pd-title data-reveal>Tiêu đề dự án</h1>
+      <h1 class="detail-title" data-pd-title data-reveal>{{ $project->title }}</h1>
 
       <div class="detail-hero-media-wrap" data-reveal>
         <div class="detail-hero-media parallax-frame">
-          <img src="" alt="" data-pd-image data-parallax>
+          <img src="{{ SiteContentService::resolveImageUrl($project->image) }}" alt="{{ $project->client }} — {{ $project->title }}" data-pd-image data-parallax>
         </div>
       </div>
     </div>
@@ -35,25 +39,25 @@
         <article class="detail-story-block" data-reveal>
           <div class="detail-story-head">
             <span class="detail-story-num">01</span>
-            <h2 class="detail-story-title">Bối cảnh</h2>
+            <h2 class="detail-story-title">{{ $sec['detail_step_1_title'] ?? 'Bối cảnh' }}</h2>
           </div>
-          <p class="detail-story-text" data-pd-background></p>
+          <p class="detail-story-text" data-pd-background>{{ $project->background }}</p>
         </article>
 
         <article class="detail-story-block" data-reveal data-reveal-delay="1">
           <div class="detail-story-head">
             <span class="detail-story-num">02</span>
-            <h2 class="detail-story-title">Thách thức</h2>
+            <h2 class="detail-story-title">{{ $sec['detail_step_2_title'] ?? 'Thách thức' }}</h2>
           </div>
-          <p class="detail-story-text" data-pd-challenge></p>
+          <p class="detail-story-text" data-pd-challenge>{{ $project->challenge }}</p>
         </article>
 
         <article class="detail-story-block" data-reveal data-reveal-delay="2">
           <div class="detail-story-head">
             <span class="detail-story-num">03</span>
-            <h2 class="detail-story-title">Giải pháp từ Bee Agency</h2>
+            <h2 class="detail-story-title">{{ $sec['detail_step_3_title'] ?? 'Giải pháp từ Bee Agency' }}</h2>
           </div>
-          <p class="detail-story-text" data-pd-solution></p>
+          <p class="detail-story-text" data-pd-solution>{{ $project->solution }}</p>
         </article>
       </div>
     </div>
@@ -63,9 +67,9 @@
   <section class="section-pad surface-warm detail-related-section">
     <div class="editorial-container">
       <div class="detail-related-head" data-reveal>
-        <h2 class="eyebrow mb-0">Dự án liên quan</h2>
+        <h2 class="eyebrow mb-0">{{ $sec['related_eyebrow'] ?? 'Dự án liên quan' }}</h2>
         <a href="{{ route('projects') }}" class="btn-editorial btn-editorial--outline btn-editorial--sm" data-magnetic>
-          Xem tất cả dự án
+          {{ $sec['related_cta'] ?? 'Xem tất cả dự án' }}
           <span class="btn-arrow" aria-hidden="true">@include('partials.icon-arrow-right')</span>
         </a>
       </div>
@@ -77,7 +81,19 @@
         </button>
 
         <div class="related-carousel-viewport">
-          <div class="related-carousel-track related-projects-track" id="relatedProjectsGrid"></div>
+          <div class="related-carousel-track related-projects-track" id="relatedProjectsGrid">
+            @foreach($relatedProjects as $related)
+              <a href="{{ route('projects.show', $related->slug) }}" class="case-card" data-cursor="view">
+                <div class="case-card-media parallax-frame">
+                  <img src="{{ SiteContentService::resolveImageUrl($related->image) }}" alt="{{ $related->client }}" loading="lazy">
+                </div>
+                <div class="case-card-body">
+                  <h3 class="case-card-title">{{ $related->title }}</h3>
+                  <p class="case-card-summary">{{ $related->summary }}</p>
+                </div>
+              </a>
+            @endforeach
+          </div>
         </div>
 
         <button type="button" class="related-nav-btn related-nav-btn--next" data-related-next
@@ -88,4 +104,3 @@
     </div>
   </section>
 @endsection
-

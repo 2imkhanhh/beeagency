@@ -913,7 +913,8 @@ body.drawer-open .site-header .brand-wordmark span {
 .editorial-modal .form-control:focus,
 .editorial-modal .form-select:focus {
   border-color: var(--color-ink);
-  box-shadow: 0 0 0 3px rgba(244, 196, 20, 0.35);
+  box-shadow: none;
+  outline: none;
 }
 
 .modal-hero-img-wrap {
