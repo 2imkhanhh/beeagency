@@ -965,6 +965,36 @@ body.drawer-open .site-header .brand-wordmark span {
   display: block;
 }
 
+/* Client Partner Marquee */
+.partner-logo-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  box-shadow: 0 2px 14px rgba(10, 10, 10, 0.03);
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.partner-logo-img {
+  height: clamp(28px, 2.5vw, 36px);
+  width: auto;
+  object-fit: contain;
+  opacity: 0.85;
+  transition: opacity var(--duration-fast) var(--ease-editorial);
+}
+
+@media (hover: hover) {
+  .partner-logo-item:hover {
+    transform: translateY(-2px);
+  }
+
+  .partner-logo-item:hover .partner-logo-img {
+    opacity: 1;
+  }
+}
+
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS (NON-NESTED)
    ========================================================================== */

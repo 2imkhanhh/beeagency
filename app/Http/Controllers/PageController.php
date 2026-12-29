@@ -14,7 +14,6 @@ use App\Models\ProcessStep;
 use App\Models\Project;
 use App\Models\Service;
 use App\Models\TeamMember;
-use App\Models\TickerKeyword;
 use App\Services\SiteContentService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -31,19 +30,20 @@ class PageController extends Controller
         $metrics = HomeMetric::activeOrdered()->get();
 
         $featuredProjects = Project::publishedOrdered()
+            ->with('categories')
             ->where('is_featured', true)
             ->orderBy('featured_order')
             ->get();
 
         if ($featuredProjects->isEmpty()) {
-            $featuredProjects = Project::publishedOrdered()->take(4)->get();
+            $featuredProjects = Project::publishedOrdered()->with('categories')->take(4)->get();
         }
 
         $services = Service::activeOrdered()
             ->where('show_on_home', true)
             ->get();
 
-        $keywords = TickerKeyword::activeOrdered()->get();
+        $partners = Partner::activeOrdered()->get();
 
         $latestArticles = Article::publishedOrdered()
             ->with('category')
@@ -55,7 +55,7 @@ class PageController extends Controller
             'metrics',
             'featuredProjects',
             'services',
-            'keywords',
+            'partners',
             'latestArticles'
         ));
     }

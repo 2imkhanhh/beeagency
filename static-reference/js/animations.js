@@ -714,6 +714,41 @@
   }
 
   /* ------------------------------------------------------------------------
+     13. Interactive Portrait Project Card Tilt, Glare & Parallax
+     ------------------------------------------------------------------------ */
+  function initPortraitProjectCards() {
+    if (prefersReducedMotion || !isFinePointer()) return;
+
+    const cards = document.querySelectorAll('[data-portrait-tilt]');
+    if (!cards.length) return;
+
+    cards.forEach((card) => {
+      card.addEventListener('mousemove', (event) => {
+        const rect = card.getBoundingClientRect();
+        const normX = (event.clientX - rect.left) / rect.width;
+        const normY = (event.clientY - rect.top) / rect.height;
+
+        const tiltY = (normX - 0.5) * 8;
+        const tiltX = (0.5 - normY) * 8;
+        const imgX = (0.5 - normX) * 14;
+        const imgY = (0.5 - normY) * 14;
+
+        card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
+        card.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
+        card.style.setProperty('--img-x', `${imgX.toFixed(2)}px`);
+        card.style.setProperty('--img-y', `${imgY.toFixed(2)}px`);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--tilt-x', '0deg');
+        card.style.setProperty('--tilt-y', '0deg');
+        card.style.setProperty('--img-x', '0px');
+        card.style.setProperty('--img-y', '0px');
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Initialize All Motion Modules
      ------------------------------------------------------------------------ */
   const initAllMotion = () => {
@@ -732,6 +767,7 @@
       initHoverImagePreview,
       initKineticMarquee,
       initCounters,
+      initPortraitProjectCards,
     ];
     modules.forEach((fn) => {
       try {

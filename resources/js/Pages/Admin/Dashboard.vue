@@ -72,8 +72,7 @@ const formatDate = (iso) => {
                             <p class="truncate text-xs text-[#727067]">{{ lead.service_interest || 'Tư vấn chung' }} •
                                 {{ lead.phone || lead.email }}</p>
                         </div>
-                        <div class="flex shrink-0 flex-col items-end gap-1">
-                            <StatusBadge :status="lead.status" />
+                        <div class="flex shrink-0 flex-col items-end">
                             <span class="text-[11px] text-[#8E8B80]">{{ formatDate(lead.created_at) }}</span>
                         </div>
                     </div>
@@ -122,9 +121,9 @@ const formatDate = (iso) => {
                 </Link>
                 <Link href="/admin/pages?page=home"
                     class="rounded-2xl border border-[#E6E4DC] p-4 transition hover:border-[#0A0A0A] hover:bg-[#FAF9F5]">
-                    <p class="text-sm font-bold">Trang chủ: Hero, Tuyên ngôn, Chỉ số & Từ khóa</p>
-                    <p class="mt-1 text-xs text-[#727067]">Chỉnh sửa toàn bộ nội dung Trang chủ, 4 chỉ số nổi bật và dải
-                        chữ chạy.</p>
+                    <p class="text-sm font-bold">Trang chủ: Hero, Tuyên ngôn, Chỉ số & Đối tác</p>
+                    <p class="mt-1 text-xs text-[#727067]">Chỉnh sửa toàn bộ nội dung Trang chủ, 4 chỉ số nổi bật và
+                        dải logo đối tác.</p>
                 </Link>
                 <Link href="/admin/pages?page=about"
                     class="rounded-2xl border border-[#E6E4DC] p-4 transition hover:border-[#0A0A0A] hover:bg-[#FAF9F5]">

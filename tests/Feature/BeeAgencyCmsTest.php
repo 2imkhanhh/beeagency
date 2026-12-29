@@ -26,7 +26,13 @@ class BeeAgencyCmsTest extends TestCase
 
     public function test_all_public_pages_render_with_seeded_database_content(): void
     {
-        $this->get('/')->assertOk()->assertSee('Biến sự chú ý')->assertSee('Solara Botanics');
+        $this->get('/')->assertOk()
+            ->assertSee('Biến sự chú ý')
+            ->assertSee('Solara Botanics')
+            ->assertSee('Đối tác &amp; Thương hiệu đồng hành', false)
+            ->assertSee('Logo Solara Botanics')
+            ->assertSee('youtube.com/embed/IqrlWBKqAqc')
+            ->assertDontSee('ticker-band');
         $this->get('/ve-chung-toi')->assertOk()->assertSee('Tư duy tổ ong:')->assertSee('Minh Thư Nguyễn');
         $this->get('/du-an')->assertOk()->assertSee('Những chiến dịch')->assertSee('Solara Botanics');
         $this->get('/du-an/solara-skincare')->assertOk()->assertSee('Tái định vị thương hiệu mỹ phẩm thuần chay cho thế hệ Gen Z');
@@ -129,8 +135,11 @@ class BeeAgencyCmsTest extends TestCase
                 'projects_cta' => 'Xem tất cả',
                 'services_eyebrow' => 'Năng lực',
                 'services_cta' => 'Chi tiết',
+                'partners_eyebrow' => 'Đối tác chiến lược mới',
                 'news_eyebrow' => 'Tin mới',
                 'news_cta' => 'Đọc thêm',
+                'video_eyebrow' => 'TVC mới',
+                'video_url' => 'https://youtu.be/dQw4w9WgXcQ',
             ],
         ])->assertRedirect();
 
@@ -139,7 +148,9 @@ class BeeAgencyCmsTest extends TestCase
             ->assertSee('Dòng một mới')
             ->assertSee('Mô tả hero đã cập nhật từ admin.')
             ->assertSee('href="/dich-vu"', false)
-            ->assertSee('href="/tin-tuc"', false);
+            ->assertSee('href="/tin-tuc"', false)
+            ->assertSee('Đối tác chiến lược mới')
+            ->assertSee('youtube.com/embed/dQw4w9WgXcQ');
 
         // 2. Edit Global Settings (Footer contact & Prefooter)
         $this->put('/admin/settings', [
@@ -211,7 +222,7 @@ class BeeAgencyCmsTest extends TestCase
         ])->assertRedirect();
         $this->assertDatabaseHas('consultation_requests', ['id' => $lead->id, 'status' => 'contacted']);
 
-        // 6. Media Upload (valid 1x1 PNG without requiring GD extension)
+        // 6. Media Upload (valid 1x1 PNG without requiring GD extension) & Video Upload
         Storage::fake('public');
         $pngBytes = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
         $uploadRes = $this->postJson('/admin/media/upload', [
@@ -219,6 +230,25 @@ class BeeAgencyCmsTest extends TestCase
             'folder' => 'heroes',
         ]);
         $uploadRes->assertOk()->assertJsonStructure(['path', 'url']);
+
+        $videoUploadRes = $this->postJson('/admin/media/upload-video', [
+            'file' => UploadedFile::fake()->create('showreel.mp4', 1024, 'video/mp4'),
+            'folder' => 'home',
+        ]);
+        $videoUploadRes->assertOk()->assertJsonStructure(['path', 'url']);
+        $uploadedVideoPath = $videoUploadRes->json('path');
+        Storage::disk('public')->assertExists(str_replace('/storage/', '', $uploadedVideoPath));
+
+        $this->put('/admin/pages/home', [
+            'hero_lines' => ['Biến sự chú ý', 'thành [[tăng trưởng]]', 'bền vững.'],
+            'sections' => [
+                'video_eyebrow' => 'TVC nội bộ',
+                'video_url' => $uploadedVideoPath,
+            ],
+        ])->assertRedirect();
+
+        $this->get('/')->assertOk()
+            ->assertSee('src="' . $uploadedVideoPath . '"', false);
     }
 }
 

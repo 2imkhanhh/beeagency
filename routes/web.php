@@ -45,6 +45,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
 Route::prefix('admin')->name('admin.')->middleware('admin.auth')->group(function (): void {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::post('/media/upload', [MediaController::class, 'upload'])->name('media.upload');
+    Route::post('/media/upload-video', [MediaController::class, 'uploadVideo'])->name('media.upload-video');
 
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 

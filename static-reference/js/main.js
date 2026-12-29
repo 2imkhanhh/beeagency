@@ -488,6 +488,11 @@
       renderProjectsPage(false);
     }
 
+    const featuredGrid = document.getElementById('featuredProjectsGrid');
+    if (featuredGrid) {
+      bindRelatedCarousel(featuredGrid);
+    }
+
     const detailRoot = document.getElementById('projectDetailPage');
     if (!detailRoot) return;
 

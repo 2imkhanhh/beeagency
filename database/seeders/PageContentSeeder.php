@@ -34,8 +34,11 @@ class PageContentSeeder extends Seeder
                     'projects_cta' => 'Tất cả dự án',
                     'services_eyebrow' => 'Năng lực cốt lõi',
                     'services_cta' => 'Khám phá chi tiết',
+                    'partners_eyebrow' => 'Đối tác & Thương hiệu đồng hành',
                     'news_eyebrow' => 'Góc nhìn & Phân tích',
                     'news_cta' => 'Xem tất cả bài viết',
+                    'video_eyebrow' => 'TVC giới thiệu',
+                    'video_url' => 'https://www.youtube.com/watch?v=IqrlWBKqAqc',
                 ],
             ],
             [
@@ -55,8 +58,7 @@ class PageContentSeeder extends Seeder
                     'philosophy_eyebrow' => 'Triết lý vận hành',
                     'philosophy_text' => 'Chúng tôi coi mỗi thương hiệu là một hệ sinh thái sống. Khi [[thấu hiểu văn hóa]] gặp gỡ [[thẩm mỹ tinh gọn]] và hệ thống [[phân phối chính xác]], tăng trưởng là kết quả tất yếu.',
                     'team_eyebrow' => 'Ban điều hành',
-                    'partners_eyebrow' => 'Đối tác tin cậy',
-                    'partners_title' => 'Đối tác & Thương hiệu đồng hành',
+                    'partners_eyebrow' => 'Đối tác & Thương hiệu đồng hành',
                 ],
             ],
             [

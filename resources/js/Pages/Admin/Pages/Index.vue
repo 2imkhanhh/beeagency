@@ -4,6 +4,7 @@ import { computed, ref, watch } from 'vue';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import HighlightInput from '@/Components/Admin/HighlightInput.vue';
 import ImagePicker from '@/Components/Admin/ImagePicker.vue';
+import VideoPicker from '@/Components/Admin/VideoPicker.vue';
 import ConfirmModal from '@/Components/Admin/ConfirmModal.vue';
 import StatusBadge from '@/Components/Admin/StatusBadge.vue';
 
@@ -11,7 +12,6 @@ const props = defineProps({
     pages: { type: Array, default: () => [] },
     activeKey: { type: String, default: 'home' },
     metrics: { type: Array, default: () => [] },
-    keywords: { type: Array, default: () => [] },
     coreValues: { type: Array, default: () => [] },
     teamMembers: { type: Array, default: () => [] },
     partners: { type: Array, default: () => [] },
@@ -22,7 +22,6 @@ const openSections = ref({
     hero: false,
     sections: false,
     metrics: false,
-    keywords: false,
     values: false,
     team: false,
     partners: false,
@@ -98,15 +97,17 @@ const sectionFieldMap = {
         { key: 'projects_cta', label: 'Nút xem tất cả Dự án' },
         { key: 'services_eyebrow', label: 'Tiêu đề mục Năng lực cốt lõi' },
         { key: 'services_cta', label: 'Nút khám phá Dịch vụ' },
+        { key: 'partners_eyebrow', label: 'Tiêu đề mục Đối tác & Thương hiệu đồng hành' },
         { key: 'news_eyebrow', label: 'Tiêu đề mục Góc nhìn & Phân tích' },
         { key: 'news_cta', label: 'Nút xem tất cả bài viết' },
+        { key: 'video_eyebrow', label: 'Tiêu đề mục TVC giới thiệu' },
+        { key: 'video_url', label: 'Video ngang trang chủ (Upload MP4 hoặc dán link)', type: 'video-picker', folder: 'home' },
     ],
     about: [
         { key: 'philosophy_eyebrow', label: 'Nhãn mục Triết lý vận hành' },
         { key: 'philosophy_text', label: 'Nội dung Triết lý (Scroll-scrub)', type: 'highlight-textarea' },
         { key: 'team_eyebrow', label: 'Tiêu đề mục Ban điều hành' },
-        { key: 'partners_eyebrow', label: 'Nhãn mục Đối tác (Eyebrow)' },
-        { key: 'partners_title', label: 'Tiêu đề lớn Đối tác đồng hành' },
+        { key: 'partners_eyebrow', label: 'Tiêu đề mục Đối tác & Thương hiệu đồng hành' },
     ],
     projects: [
         { key: 'detail_step_1_title', label: 'Tiêu đề mục 01 (Trang chi tiết dự án)' },
@@ -170,25 +171,6 @@ const submitMetric = () => {
         metricForm.put(`/admin/home-blocks/metrics/${editingMetricId.value}`, opts);
     } else {
         metricForm.post('/admin/home-blocks/metrics', opts);
-    }
-};
-
-// --- Home: Keywords ---
-const editingKeywordId = ref(null);
-const keywordForm = useForm({ word: '', sort_order: 1, is_active: true });
-const resetKeyword = () => { editingKeywordId.value = null; keywordForm.reset(); keywordForm.clearErrors(); };
-const editKeyword = (k) => {
-    editingKeywordId.value = k.id;
-    keywordForm.word = k.word;
-    keywordForm.sort_order = k.sort_order;
-    keywordForm.is_active = Boolean(k.is_active);
-};
-const submitKeyword = () => {
-    const opts = { preserveScroll: true, preserveState: true, onSuccess: resetKeyword };
-    if (editingKeywordId.value) {
-        keywordForm.put(`/admin/home-blocks/keywords/${editingKeywordId.value}`, opts);
-    } else {
-        keywordForm.post('/admin/home-blocks/keywords', opts);
     }
 };
 
@@ -367,9 +349,11 @@ const doDelete = () => {
                 <div v-if="openSections.sections" class="border-t border-[#F0EEE6] px-6 py-5">
                     <div class="grid gap-4 md:grid-cols-2">
                         <div v-for="field in activeSectionFields" :key="field.key"
-                            :class="field.type === 'highlight-textarea' || field.type === 'textarea' ? 'md:col-span-2' : ''">
+                            :class="['highlight-textarea', 'textarea', 'video-picker'].includes(field.type) ? 'md:col-span-2' : ''">
                             <HighlightInput v-if="field.type === 'highlight-textarea'"
                                 v-model="form.sections[field.key]" :label="field.label" :multiline="true" :rows="3" />
+                            <VideoPicker v-else-if="field.type === 'video-picker'"
+                                v-model="form.sections[field.key]" :label="field.label" :folder="field.folder || 'general'" />
                             <div v-else-if="field.type === 'textarea'">
                                 <label class="block text-sm font-semibold text-[#0A0A0A]">{{ field.label }}</label>
                                 <textarea v-model="form.sections[field.key]" rows="2"
@@ -458,68 +442,6 @@ const doDelete = () => {
                                     <button type="button" @click="editMetric(m)"
                                         class="rounded-lg border border-[#D8D5CA] px-2.5 py-1 text-xs font-semibold">Sửa</button>
                                     <button type="button" @click="askDelete(`/admin/home-blocks/metrics/${m.id}`)"
-                                        class="rounded-lg border border-red-200 px-2.5 py-1 text-xs font-semibold text-red-600">Xóa</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Home Only: Keywords -->
-            <section v-if="selectedKey === 'home'"
-                class="overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-[#E6E4DC]">
-                <button type="button" @click="toggleSection('keywords')"
-                    class="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left transition hover:bg-[#FAF9F5]/60">
-                    <h2 class="text-sm font-bold text-[#0A0A0A]">Dải từ khóa chạy chữ</h2>
-                    <span class="shrink-0 text-xs font-bold text-[#727067]">{{ toggleLabel('keywords') }}</span>
-                </button>
-
-                <div v-if="openSections.keywords" class="border-t border-[#F0EEE6] px-6 py-5">
-                    <div class="grid gap-6 lg:grid-cols-12">
-                        <form @submit.prevent="submitKeyword"
-                            class="space-y-3 rounded-2xl bg-[#FAF9F5] p-4 ring-1 ring-[#E6E4DC] lg:col-span-5">
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-[#727067]">
-                                {{ editingKeywordId ? 'Sửa từ khóa' : 'Thêm từ khóa mới' }}
-                            </h3>
-                            <div class="grid grid-cols-3 gap-2.5">
-                                <div class="col-span-2">
-                                    <label class="block text-xs font-semibold">Từ khóa *</label>
-                                    <input v-model="keywordForm.word" type="text" required placeholder="Chiến lược..."
-                                        class="mt-1 w-full rounded-xl border border-[#D8D5CA] bg-white px-3 py-2 text-sm" />
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold">Thứ tự</label>
-                                    <input v-model.number="keywordForm.sort_order" type="number"
-                                        class="mt-1 w-full rounded-xl border border-[#D8D5CA] bg-white px-3 py-2 text-sm" />
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between pt-1">
-                                <label class="flex items-center gap-2 text-xs font-medium">
-                                    <input v-model="keywordForm.is_active" type="checkbox"
-                                        class="h-4 w-4 accent-[#0A0A0A]" />
-                                    Hiển thị
-                                </label>
-                                <div class="flex gap-2">
-                                    <button v-if="editingKeywordId" type="button" @click="resetKeyword"
-                                        class="rounded-full border border-[#D8D5CA] bg-white px-3.5 py-1.5 text-xs font-semibold">Hủy</button>
-                                    <button type="submit" :disabled="keywordForm.processing"
-                                        class="rounded-full bg-[#0A0A0A] px-4 py-1.5 text-xs font-bold text-white">Lưu</button>
-                                </div>
-                            </div>
-                        </form>
-
-                        <div class="divide-y divide-[#F0EEE6] lg:col-span-7">
-                            <div v-for="k in keywords" :key="k.id"
-                                class="flex items-center justify-between py-2.5 first:pt-0 last:pb-0">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-sm font-bold">{{ k.word }}</span>
-                                    <StatusBadge :status="Boolean(k.is_active)" />
-                                </div>
-                                <div class="flex gap-2">
-                                    <button type="button" @click="editKeyword(k)"
-                                        class="rounded-lg border border-[#D8D5CA] px-2.5 py-1 text-xs font-semibold">Sửa</button>
-                                    <button type="button" @click="askDelete(`/admin/home-blocks/keywords/${k.id}`)"
                                         class="rounded-lg border border-red-200 px-2.5 py-1 text-xs font-semibold text-red-600">Xóa</button>
                                 </div>
                             </div>
@@ -686,8 +608,8 @@ const doDelete = () => {
                 </div>
             </section>
 
-            <!-- About Only: Partners -->
-            <section v-if="selectedKey === 'about'"
+            <!-- Home & About: Partners -->
+            <section v-if="selectedKey === 'home' || selectedKey === 'about'"
                 class="overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-[#E6E4DC]">
                 <button type="button" @click="toggleSection('partners')"
                     class="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left transition hover:bg-[#FAF9F5]/60">

@@ -88,30 +88,8 @@
   </section>
 
   <!-- 4. Client Partners Kinetic Marquee -->
-  <section class="section-pad surface-warm border-top-subtle">
-    <div class="editorial-container mb-5">
-      <div data-reveal>
-        <span class="eyebrow">{{ $sec['partners_eyebrow'] ?? 'Đối tác tin cậy' }}</span>
-        <h2 class="section-title mt-3 mb-2">{{ $sec['partners_title'] ?? 'Đối tác & Thương hiệu đồng hành' }}</h2>
-      </div>
-    </div>
-
-    <div class="kinetic-marquee">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          @foreach($partners as $partner)
-            <span class="partner-logo-item">
-              @if($partner->website_url)
-                <a href="{{ $partner->website_url }}" target="_blank" rel="noopener noreferrer" title="{{ $partner->name }}">
-                  <img src="{{ SiteContentService::resolveImageUrl($partner->logo) }}" alt="Logo {{ $partner->name }}" class="partner-logo-img" loading="lazy">
-                </a>
-              @else
-                <img src="{{ SiteContentService::resolveImageUrl($partner->logo) }}" alt="Logo {{ $partner->name }}" class="partner-logo-img" loading="lazy">
-              @endif
-            </span>
-          @endforeach
-        </div>
-      </div>
-    </div>
-  </section>
+  @include('partials.partners-marquee', [
+    'partners' => $partners,
+    'eyebrow' => ($sec['partners_eyebrow'] ?? null) ?: 'Đối tác & Thương hiệu đồng hành',
+  ])
 @endsection

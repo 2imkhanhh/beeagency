@@ -121,7 +121,7 @@ const submit = () => {
                             </label>
                             <label class="flex items-center gap-2 font-medium">
                                 <input v-model="form.is_featured" type="checkbox" class="h-4 w-4 accent-[#0A0A0A]" />
-                                Ghim lên Trang chủ (Carousel thẻ)
+                                Nổi bật
                             </label>
                         </div>
 

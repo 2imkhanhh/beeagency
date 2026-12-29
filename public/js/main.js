@@ -218,6 +218,11 @@
       renderProjectsPage(false);
     }
 
+    const featuredGrid = document.getElementById('featuredProjectsGrid');
+    if (featuredGrid) {
+      bindRelatedCarousel(featuredGrid);
+    }
+
     const relatedGrid = document.getElementById('relatedProjectsGrid');
     if (relatedGrid) {
       bindRelatedCarousel(relatedGrid);

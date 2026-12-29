@@ -122,5 +122,37 @@ class SiteContentService
 
         return asset($path);
     }
+
+    /**
+     * Resolve a YouTube, Vimeo, or direct video URL into embed metadata.
+     *
+     * @return array{type: 'iframe'|'video', src: string}|null
+     */
+    public static function resolveVideoEmbed(?string $url): ?array
+    {
+        $url = trim((string) $url);
+        if ($url === '') {
+            return null;
+        }
+
+        if (preg_match('~(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})~i', $url, $m)) {
+            return [
+                'type' => 'iframe',
+                'src' => 'https://www.youtube.com/embed/' . $m[1] . '?rel=0',
+            ];
+        }
+
+        if (preg_match('~vimeo\.com/(?:video/)?(\d+)~i', $url, $m)) {
+            return [
+                'type' => 'iframe',
+                'src' => 'https://player.vimeo.com/video/' . $m[1],
+            ];
+        }
+
+        return [
+            'type' => 'video',
+            'src' => self::resolveImageUrl($url),
+        ];
+    }
 }
 

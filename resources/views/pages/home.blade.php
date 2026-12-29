@@ -111,7 +111,7 @@
     </div>
   </section>
 
-  <!-- 3. Featured Projects (Stacked Deck Carousel) -->
+  <!-- 3. Featured Projects (Portrait Organic-Mask Showcase) -->
   <section class="section-pad">
     <div class="editorial-container">
       <div class="section-header-row" data-reveal>
@@ -124,33 +124,70 @@
         </a>
       </div>
 
-      <div class="projects-deck-stage" data-projects-deck data-reveal>
-        <div class="projects-deck">
-          @foreach($featuredProjects as $idx => $project)
-            <article class="deck-card" data-stack-pos="{{ $idx }}" data-project-id="{{ $project->slug }}" data-cursor="view">
-              <div class="deck-card-media">
-                <img src="{{ SiteContentService::resolveImageUrl($project->image) }}"
-                  alt="{{ $project->client }} — {{ $project->title }}" loading="lazy">
-              </div>
-              <div class="deck-card-panel">
-                <div class="deck-card-top">
-                  <span class="deck-card-action" aria-hidden="true">@include('partials.icon-arrow-ext')</span>
+      <div class="portrait-projects-stage" data-related-carousel data-reveal>
+        <!-- Shared Organic SVG Clip Paths -->
+        <svg class="portrait-clip-defs" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="bee-portrait-clip-0" clipPathUnits="objectBoundingBox">
+              <path d="M 0.34 0.04 C 0.31 0.25 0.21 0.34 0.16 0.43 C 0.13 0.50 0.20 0.54 0.35 0.55 L 0.88 0.59 C 0.94 0.59 0.96 0.56 0.96 0.49 L 0.96 0.11 C 0.96 0.05 0.92 0.03 0.86 0.03 L 0.40 0.03 C 0.36 0.03 0.35 0.03 0.34 0.04 Z"/>
+              <path d="M 0.03 0.56 C 0.26 0.51 0.47 0.55 0.62 0.65 C 0.72 0.72 0.74 0.81 0.71 0.97 L 0.09 0.97 C 0.04 0.97 0.03 0.94 0.03 0.89 Z"/>
+            </clipPath>
+            <clipPath id="bee-portrait-clip-1" clipPathUnits="objectBoundingBox">
+              <path d="M 0.03 0.09 C 0.03 0.04 0.06 0.03 0.12 0.03 L 0.48 0.03 C 0.56 0.03 0.62 0.08 0.65 0.18 L 0.73 0.44 C 0.76 0.55 0.70 0.61 0.56 0.61 L 0.11 0.61 C 0.05 0.61 0.03 0.58 0.03 0.52 Z"/>
+              <path d="M 0.35 0.73 C 0.35 0.66 0.41 0.64 0.50 0.64 L 0.89 0.64 C 0.95 0.64 0.97 0.67 0.97 0.73 L 0.97 0.90 C 0.97 0.95 0.93 0.97 0.87 0.97 L 0.43 0.97 C 0.37 0.97 0.35 0.94 0.35 0.88 Z"/>
+            </clipPath>
+            <clipPath id="bee-portrait-clip-2" clipPathUnits="objectBoundingBox">
+              <path d="M 0.36 0.08 C 0.36 0.04 0.39 0.03 0.45 0.03 L 0.89 0.03 C 0.95 0.03 0.97 0.06 0.97 0.12 L 0.97 0.33 C 0.97 0.38 0.93 0.40 0.85 0.40 L 0.45 0.37 C 0.38 0.36 0.36 0.32 0.36 0.25 Z"/>
+              <path d="M 0.03 0.43 C 0.03 0.38 0.07 0.36 0.15 0.37 L 0.72 0.43 C 0.84 0.44 0.91 0.52 0.92 0.66 L 0.94 0.90 C 0.94 0.95 0.90 0.97 0.84 0.97 L 0.11 0.97 C 0.05 0.97 0.03 0.94 0.03 0.88 Z"/>
+            </clipPath>
+          </defs>
+        </svg>
+
+        <div class="portrait-carousel-viewport">
+          <div id="featuredProjectsGrid" class="portrait-projects-track">
+            @foreach($featuredProjects as $idx => $project)
+              @php
+                $variant = $idx % 3;
+                $numStr = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
+              @endphp
+              <article
+                class="portrait-project-card portrait-project-card--v{{ $variant }}"
+                data-project-id="{{ $project->slug }}"
+                data-cursor="view"
+                data-portrait-tilt>
+                <div class="portrait-card-media portrait-card-media--v{{ $variant }}">
+                  <img src="{{ SiteContentService::resolveImageUrl($project->image) }}"
+                    alt="{{ $project->client }} — {{ $project->title }}" loading="lazy">
                 </div>
-                <div class="deck-card-body">
-                  <h3 class="deck-card-title">{{ $project->client }}</h3>
-                  <p class="deck-card-excerpt">{{ $project->summary }}</p>
-                </div>
-              </div>
-            </article>
-          @endforeach
+
+                @if($variant === 1)
+                  <div class="portrait-card-content portrait-card-content--top">
+                    <h3 class="portrait-card-title">{{ $numStr }}/ {{ $project->client }}</h3>
+                  </div>
+
+                  <div class="portrait-card-bar portrait-card-bar--bottom">
+                    <span class="portrait-arrow-circle" aria-hidden="true">@include('partials.icon-arrow-ext')</span>
+                  </div>
+                @else
+                  <div class="portrait-card-bar portrait-card-bar--top">
+                    <span class="portrait-arrow-circle" aria-hidden="true">@include('partials.icon-arrow-ext')</span>
+                  </div>
+
+                  <div class="portrait-card-content portrait-card-content--bottom">
+                    <h3 class="portrait-card-title">{{ $numStr }}/ {{ $project->client }}</h3>
+                  </div>
+                @endif
+              </article>
+            @endforeach
+          </div>
         </div>
 
-        <!-- Floating Deck Navigation Controls -->
-        <div class="deck-controls" aria-label="Điều hướng dự án tiêu biểu">
-          <button type="button" class="deck-nav-btn" data-deck-prev aria-label="Dự án trước">@include('partials.icon-arrow-left')</button>
-          <button type="button" class="deck-nav-btn" data-deck-next aria-label="Dự án tiếp theo">@include('partials.icon-arrow-right')</button>
-          <span class="deck-counter" data-deck-counter>1 / {{ max(1, $featuredProjects->count()) }}</span>
-        </div>
+        @if($featuredProjects->count() > 1)
+          <div class="portrait-carousel-controls" aria-label="Điều hướng dự án tiêu biểu">
+            <button type="button" class="related-nav-btn" data-related-prev aria-label="Dự án trước">@include('partials.icon-arrow-left')</button>
+            <button type="button" class="related-nav-btn" data-related-next aria-label="Dự án tiếp theo">@include('partials.icon-arrow-right')</button>
+          </div>
+        @endif
       </div>
     </div>
   </section>
@@ -192,19 +229,12 @@
     </div>
   </section>
 
-  <!-- 5. Scroll-Direction Kinetic Marquee -->
-  <section class="ticker-band" aria-label="Dải từ khóa năng lực Bee Agency">
-    <div class="kinetic-marquee">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          @foreach($keywords as $kw)
-            <span class="ticker-word">{{ $kw->word }}</span>
-            <span class="ticker-dot" aria-hidden="true"></span>
-          @endforeach
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- 5. Client Partners Kinetic Marquee -->
+  @include('partials.partners-marquee', [
+    'partners' => $partners,
+    'eyebrow' => ($sec['partners_eyebrow'] ?? null) ?: 'Đối tác & Thương hiệu đồng hành',
+    'sectionClass' => 'section-pad pt-0 surface-warm border-top-subtle',
+  ])
 
   <!-- 6. Latest News & Insights (3 Articles) -->
   <section class="section-pad">
@@ -238,4 +268,36 @@
       </div>
     </div>
   </section>
+
+  @php
+    $rawVideoUrl = array_key_exists('video_url', $sec)
+      ? $sec['video_url']
+      : 'https://www.youtube.com/watch?v=IqrlWBKqAqc';
+    $videoEmbed = SiteContentService::resolveVideoEmbed($rawVideoUrl);
+    $videoEyebrow = ($sec['video_eyebrow'] ?? null) ?: 'TVC giới thiệu';
+  @endphp
+  @if($videoEmbed)
+    <!-- 7. Featured Agency TVC Video (16:9 Landscape) -->
+    <section class="section-pad surface-warm">
+      <div class="editorial-container">
+        <div class="home-video-head" data-reveal>
+          <span class="eyebrow">{{ $videoEyebrow }}</span>
+        </div>
+
+        <div class="home-video-frame" data-reveal>
+          @if($videoEmbed['type'] === 'iframe')
+            <iframe
+              src="{{ $videoEmbed['src'] }}"
+              title="{{ $videoEyebrow }}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy"></iframe>
+          @else
+            <video src="{{ $videoEmbed['src'] }}" controls playsinline preload="metadata"></video>
+          @endif
+        </div>
+      </div>
+    </section>
+  @endif
 @endsection

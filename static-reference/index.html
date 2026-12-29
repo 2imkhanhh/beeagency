@@ -170,7 +170,7 @@
       </div>
     </section>
 
-    <!-- 3. Featured Projects (Stacked Deck Carousel — WPP Media Nordics Style) -->
+    <!-- 3. Featured Projects (Portrait Organic-Mask Showcase) -->
     <section class="section-pad">
       <div class="editorial-container">
         <div class="section-header-row" data-reveal>
@@ -183,90 +183,88 @@
           </a>
         </div>
 
-        <div class="projects-deck-stage" data-projects-deck data-reveal>
-          <div class="projects-deck">
-            <!-- Card 1 -->
-            <article class="deck-card" data-stack-pos="0" data-project-id="solara-skincare" data-cursor="view">
-              <div class="deck-card-media">
-                <!-- [IMAGE PLACEHOLDER]: Replace with actual Solara Botanics campaign hero photo -->
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=85"
-                  alt="Solara Botanics Rebranding Campaign" loading="lazy">
-              </div>
-              <div class="deck-card-panel">
-                <div class="deck-card-top">
-                  <span class="deck-card-action" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5m0 0H5.5m6 0v6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </div>
-                <div class="deck-card-body">
-                  <h3 class="deck-card-title">Solara Botanics</h3>
-                  <p class="deck-card-excerpt">Tái định vị thương hiệu mỹ phẩm thuần chay cho thế hệ Gen Z với hệ thống
-                    nhận diện tối giản và chiến dịch ra mắt "Tỏa sáng không ồn ào".</p>
-                </div>
-              </div>
-            </article>
+        <div class="portrait-projects-stage" data-related-carousel data-reveal>
+          <!-- Shared Organic SVG Clip Paths -->
+          <svg class="portrait-clip-defs" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="bee-portrait-clip-0" clipPathUnits="objectBoundingBox">
+                <path d="M 0.34 0.04 C 0.31 0.25 0.21 0.34 0.16 0.43 C 0.13 0.50 0.20 0.54 0.35 0.55 L 0.88 0.59 C 0.94 0.59 0.96 0.56 0.96 0.49 L 0.96 0.11 C 0.96 0.05 0.92 0.03 0.86 0.03 L 0.40 0.03 C 0.36 0.03 0.35 0.03 0.34 0.04 Z"/>
+                <path d="M 0.03 0.56 C 0.26 0.51 0.47 0.55 0.62 0.65 C 0.72 0.72 0.74 0.81 0.71 0.97 L 0.09 0.97 C 0.04 0.97 0.03 0.94 0.03 0.89 Z"/>
+              </clipPath>
+              <clipPath id="bee-portrait-clip-1" clipPathUnits="objectBoundingBox">
+                <path d="M 0.03 0.09 C 0.03 0.04 0.06 0.03 0.12 0.03 L 0.48 0.03 C 0.56 0.03 0.62 0.08 0.65 0.18 L 0.73 0.44 C 0.76 0.55 0.70 0.61 0.56 0.61 L 0.11 0.61 C 0.05 0.61 0.03 0.58 0.03 0.52 Z"/>
+                <path d="M 0.35 0.73 C 0.35 0.66 0.41 0.64 0.50 0.64 L 0.89 0.64 C 0.95 0.64 0.97 0.67 0.97 0.73 L 0.97 0.90 C 0.97 0.95 0.93 0.97 0.87 0.97 L 0.43 0.97 C 0.37 0.97 0.35 0.94 0.35 0.88 Z"/>
+              </clipPath>
+              <clipPath id="bee-portrait-clip-2" clipPathUnits="objectBoundingBox">
+                <path d="M 0.36 0.08 C 0.36 0.04 0.39 0.03 0.45 0.03 L 0.89 0.03 C 0.95 0.03 0.97 0.06 0.97 0.12 L 0.97 0.33 C 0.97 0.38 0.93 0.40 0.85 0.40 L 0.45 0.37 C 0.38 0.36 0.36 0.32 0.36 0.25 Z"/>
+                <path d="M 0.03 0.43 C 0.03 0.38 0.07 0.36 0.15 0.37 L 0.72 0.43 C 0.84 0.44 0.91 0.52 0.92 0.66 L 0.94 0.90 C 0.94 0.95 0.90 0.97 0.84 0.97 L 0.11 0.97 C 0.05 0.97 0.03 0.94 0.03 0.88 Z"/>
+              </clipPath>
+            </defs>
+          </svg>
 
-            <!-- Card 2 -->
-            <article class="deck-card" data-stack-pos="1" data-project-id="kinetix-fintech" data-cursor="view">
-              <div class="deck-card-media">
-                <!-- [IMAGE PLACEHOLDER]: Replace with actual Kinetix Pay product / campaign photo -->
-                <img src="https://images.unsplash.com/photo-1556742504-16b083241fab?auto=format&fit=crop&w=1200&q=85"
-                  alt="Kinetix Pay Performance Growth" loading="lazy">
-              </div>
-              <div class="deck-card-panel">
-                <div class="deck-card-top">
-                  <span class="deck-card-action" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5m0 0H5.5m6 0v6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="portrait-carousel-viewport">
+            <div id="featuredProjectsGrid" class="portrait-projects-track">
+              <!-- Card 1 -->
+              <article class="portrait-project-card portrait-project-card--v0" data-project-id="solara-skincare" data-cursor="view" data-portrait-tilt>
+                <div class="portrait-card-media portrait-card-media--v0">
+                  <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=85"
+                    alt="Solara Botanics Rebranding Campaign" loading="lazy">
                 </div>
-                <div class="deck-card-body">
-                  <h3 class="deck-card-title">Kinetix Pay</h3>
-                  <p class="deck-card-excerpt">Chiến lược tăng trưởng người dùng đa kênh, xây dựng ma trận thử nghiệm
-                    sáng tạo và tối ưu chi phí thu hút cho hơn 48.500 doanh nghiệp vừa và nhỏ.</p>
+                <div class="portrait-card-bar portrait-card-bar--top">
+                  <span class="portrait-arrow-circle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5m0 0H5.5m6 0v6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </div>
-              </div>
-            </article>
+                <div class="portrait-card-content portrait-card-content--bottom">
+                  <h3 class="portrait-card-title">01/ Solara Botanics</h3>
+                </div>
+              </article>
 
-            <!-- Card 3 -->
-            <article class="deck-card" data-stack-pos="2" data-project-id="aura-coffee" data-cursor="view">
-              <div class="deck-card-media">
-                <!-- [IMAGE PLACEHOLDER]: Replace with actual Aura Roastery content production photo -->
-                <img src="https://images.unsplash.com/photo-1512034400317-de97d7d6c3ed?auto=format&fit=crop&w=1200&q=85"
-                  alt="Aura Roastery Social Ecosystem" loading="lazy">
-              </div>
-              <div class="deck-card-panel">
-                <div class="deck-card-top">
-                  <span class="deck-card-action" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5m0 0H5.5m6 0v6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <!-- Card 2 -->
+              <article class="portrait-project-card portrait-project-card--v1" data-project-id="kinetix-fintech" data-cursor="view" data-portrait-tilt>
+                <div class="portrait-card-media portrait-card-media--v1">
+                  <img src="https://images.unsplash.com/photo-1556742504-16b083241fab?auto=format&fit=crop&w=1200&q=85"
+                    alt="Kinetix Pay Performance Growth" loading="lazy">
                 </div>
-                <div class="deck-card-body">
-                  <h3 class="deck-card-title">Aura Roastery</h3>
-                  <p class="deck-card-excerpt">Hệ sinh thái nội dung video ngắn &amp; chuỗi phim kể chuyện "Chuyện đằng
-                    sau mẻ rang" giúp tăng 140% lượt ghé cửa hàng từ mạng xã hội.</p>
+                <div class="portrait-card-content portrait-card-content--top">
+                  <h3 class="portrait-card-title">02/ Kinetix Pay</h3>
                 </div>
-              </div>
-            </article>
+                <div class="portrait-card-bar portrait-card-bar--bottom">
+                  <span class="portrait-arrow-circle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5m0 0H5.5m6 0v6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </article>
 
-            <!-- Card 4 -->
-            <article class="deck-card" data-stack-pos="3" data-project-id="velo-mobility" data-cursor="view">
-              <div class="deck-card-media">
-                <!-- [IMAGE PLACEHOLDER]: Replace with actual Velo Urban Mobility shoot photo -->
-                <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1400&q=85"
-                  alt="Velo Mobility Brand Film" loading="lazy">
-              </div>
-              <div class="deck-card-panel">
-                <div class="deck-card-top">
-                  <span class="deck-card-action" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5m0 0H5.5m6 0v6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <!-- Card 3 -->
+              <article class="portrait-project-card portrait-project-card--v2" data-project-id="aura-coffee" data-cursor="view" data-portrait-tilt>
+                <div class="portrait-card-media portrait-card-media--v2">
+                  <img src="https://images.unsplash.com/photo-1512034400317-de97d7d6c3ed?auto=format&fit=crop&w=1200&q=85"
+                    alt="Aura Roastery Social Ecosystem" loading="lazy">
                 </div>
-                <div class="deck-card-body">
-                  <h3 class="deck-card-title">Velo Urban Mobility</h3>
-                  <p class="deck-card-excerpt">Sản xuất trọn gói phim thương hiệu 60 giây, hình ảnh chủ đạo ngoài trời
-                    và chiến dịch quan hệ công chúng ra mắt xe điện đô thị thế hệ mới.</p>
+                <div class="portrait-card-bar portrait-card-bar--top">
+                  <span class="portrait-arrow-circle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5m0 0H5.5m6 0v6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </div>
-              </div>
-            </article>
+                <div class="portrait-card-content portrait-card-content--bottom">
+                  <h3 class="portrait-card-title">03/ Aura Roastery</h3>
+                </div>
+              </article>
+
+              <!-- Card 4 -->
+              <article class="portrait-project-card portrait-project-card--v0" data-project-id="velo-mobility" data-cursor="view" data-portrait-tilt>
+                <div class="portrait-card-media portrait-card-media--v0">
+                  <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1400&q=85"
+                    alt="Velo Mobility Brand Film" loading="lazy">
+                </div>
+                <div class="portrait-card-bar portrait-card-bar--top">
+                  <span class="portrait-arrow-circle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5m0 0H5.5m6 0v6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+                <div class="portrait-card-content portrait-card-content--bottom">
+                  <h3 class="portrait-card-title">04/ Velo Urban Mobility</h3>
+                </div>
+              </article>
+            </div>
           </div>
 
-          <!-- Floating Deck Navigation Controls -->
-          <div class="deck-controls" aria-label="Điều hướng dự án tiêu biểu">
-            <button type="button" class="deck-nav-btn" data-deck-prev aria-label="Dự án trước"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m0 0 4-4M3 8l4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" class="deck-nav-btn" data-deck-next aria-label="Dự án tiếp theo"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <span class="deck-counter" data-deck-counter>1 / 4</span>
+          <div class="portrait-carousel-controls" aria-label="Điều hướng dự án tiêu biểu">
+            <button type="button" class="related-nav-btn" data-related-prev aria-label="Dự án trước"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m0 0 4-4M3 8l4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="related-nav-btn" data-related-next aria-label="Dự án tiếp theo"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
       </div>
@@ -394,21 +392,25 @@
       </div>
     </section>
 
-    <!-- 5. Scroll-Direction Kinetic Marquee -->
-    <section class="ticker-band" aria-label="Dải từ khóa năng lực Bee Agency">
+    <!-- 5. Client Partners Kinetic Marquee -->
+    <section class="section-pad pt-0 surface-warm border-top-subtle">
+      <div class="editorial-container mb-5">
+        <div data-reveal>
+          <span class="eyebrow">Đối tác &amp; Thương hiệu đồng hành</span>
+        </div>
+      </div>
+
       <div class="kinetic-marquee">
         <div class="marquee-track">
           <div class="marquee-group">
-            <span class="ticker-word">Chiến lược</span>
-            <span class="ticker-dot" aria-hidden="true"></span>
-            <span class="ticker-word">Sáng tạo</span>
-            <span class="ticker-dot" aria-hidden="true"></span>
-            <span class="ticker-word">Hiệu suất</span>
-            <span class="ticker-dot" aria-hidden="true"></span>
-            <span class="ticker-word">Thương hiệu</span>
-            <span class="ticker-dot" aria-hidden="true"></span>
-            <span class="ticker-word">Truyền thông</span>
-            <span class="ticker-dot" aria-hidden="true"></span>
+            <!-- [LOGO PLACEHOLDER]: Thay bằng ảnh logo thương hiệu đối tác -->
+            <span class="partner-logo-item"><img src="assets/images/partners/solara.svg" alt="Logo Solara Botanics" class="partner-logo-img" loading="lazy"></span>
+            <span class="partner-logo-item"><img src="assets/images/partners/kinetix.svg" alt="Logo Kinetix Pay" class="partner-logo-img" loading="lazy"></span>
+            <span class="partner-logo-item"><img src="assets/images/partners/aura.svg" alt="Logo Aura Roastery" class="partner-logo-img" loading="lazy"></span>
+            <span class="partner-logo-item"><img src="assets/images/partners/velo.svg" alt="Logo Velo Mobility" class="partner-logo-img" loading="lazy"></span>
+            <span class="partner-logo-item"><img src="assets/images/partners/moda.svg" alt="Logo Moda Living" class="partner-logo-img" loading="lazy"></span>
+            <span class="partner-logo-item"><img src="assets/images/partners/pulse.svg" alt="Logo Pulse Workspace" class="partner-logo-img" loading="lazy"></span>
+            <span class="partner-logo-item"><img src="assets/images/partners/veritas.svg" alt="Logo Veritas Audio" class="partner-logo-img" loading="lazy"></span>
           </div>
         </div>
       </div>
@@ -481,7 +483,26 @@
       </div>
     </section>
 
-    <!-- 7. Pre-Footer Brand Glow CTA -->
+    <!-- 7. Featured Agency TVC Video (16:9 Landscape) -->
+    <section class="section-pad surface-warm">
+      <div class="editorial-container">
+        <div class="home-video-head" data-reveal>
+          <span class="eyebrow">TVC giới thiệu</span>
+        </div>
+
+        <div class="home-video-frame" data-reveal>
+          <iframe
+            src="https://www.youtube.com/embed/IqrlWBKqAqc?rel=0"
+            title="TVC giới thiệu"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Pre-Footer Brand Glow CTA -->
     <section class="prefooter-cta">
       <div class="editorial-container">
         <div class="d-flex flex-wrap align-items-end justify-content-between gap-4" data-reveal>
